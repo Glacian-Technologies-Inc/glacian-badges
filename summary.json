@@ -1,48 +1,48 @@
 {
-  "timestamp_utc": "2026-12-08T17:23:37.479292+00:00",
-  "total_models": 9512,
+  "timestamp_utc": "2026-12-08T21:01:24.193115+00:00",
+  "total_models": 10124,
   "total_categories": 9,
-  "total_manufacturers": 56,
-  "total_manuals": 340,
+  "total_manufacturers": 57,
+  "total_manuals": 358,
   "min_r2": 0.990454,
-  "mean_r2": 0.999741,
+  "mean_r2": 0.999748,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 3999
+      "models": 4013
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 2381
+      "models": 2599
     },
     {
       "name": "Pumps",
-      "models": 908
+      "models": 958
     },
     {
       "name": "Chiller",
-      "models": 622
+      "models": 804
     },
     {
       "name": "CRAC",
-      "models": 474
+      "models": 522
     },
     {
       "name": "AHU",
-      "models": 442
+      "models": 455
     },
     {
       "name": "DX Unit",
-      "models": 293
+      "models": 319
     },
     {
       "name": "CRAH",
-      "models": 260
+      "models": 315
     },
     {
       "name": "CDU",
-      "models": 133
+      "models": 139
     }
   ],
   "top_vendors": [
@@ -52,11 +52,15 @@
     },
     {
       "name": "BAC",
-      "models": 1433
+      "models": 1611
     },
     {
       "name": "SPX Marley",
-      "models": 490
+      "models": 504
+    },
+    {
+      "name": "Airedale",
+      "models": 481
     },
     {
       "name": "Stefani",
@@ -64,7 +68,7 @@
     },
     {
       "name": "Grundfos",
-      "models": 378
+      "models": 380
     },
     {
       "name": "Trane",
@@ -79,24 +83,20 @@
       "models": 313
     },
     {
-      "name": "Airedale",
-      "models": 227
-    },
-    {
       "name": "York / JCI",
-      "models": 224
+      "models": 243
     },
     {
       "name": "Daikin",
       "models": 163
     },
     {
-      "name": "Pentair Aurora",
-      "models": 146
+      "name": "Mitsubishi MEHITS",
+      "models": 158
     },
     {
-      "name": "Mitsubishi MEHITS",
-      "models": 142
+      "name": "Pentair Aurora",
+      "models": 146
     },
     {
       "name": "STULZ",
@@ -111,20 +111,20 @@
       "models": 95
     },
     {
+      "name": "AAON",
+      "models": 94
+    },
+    {
       "name": "nVent Schroff",
       "models": 85
     },
     {
+      "name": "Tower Tech",
+      "models": 80
+    },
+    {
       "name": "Wilo",
       "models": 66
-    },
-    {
-      "name": "AAON",
-      "models": 65
-    },
-    {
-      "name": "Schneider Electric",
-      "models": 53
     }
   ]
 }
