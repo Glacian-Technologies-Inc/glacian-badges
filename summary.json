@@ -1,0 +1,130 @@
+{
+  "timestamp_utc": "2026-12-08T17:23:37.479292+00:00",
+  "total_models": 9512,
+  "total_categories": 9,
+  "total_manufacturers": 56,
+  "total_manuals": 340,
+  "min_r2": 0.990454,
+  "mean_r2": 0.999741,
+  "max_norm_rmse": 0.021865,
+  "categories": [
+    {
+      "name": "Cooling Tower - Dry",
+      "models": 3999
+    },
+    {
+      "name": "Cooling Tower - Wet",
+      "models": 2381
+    },
+    {
+      "name": "Pumps",
+      "models": 908
+    },
+    {
+      "name": "Chiller",
+      "models": 622
+    },
+    {
+      "name": "CRAC",
+      "models": 474
+    },
+    {
+      "name": "AHU",
+      "models": 442
+    },
+    {
+      "name": "DX Unit",
+      "models": 293
+    },
+    {
+      "name": "CRAH",
+      "models": 260
+    },
+    {
+      "name": "CDU",
+      "models": 133
+    }
+  ],
+  "top_vendors": [
+    {
+      "name": "Evapco",
+      "models": 3686
+    },
+    {
+      "name": "BAC",
+      "models": 1433
+    },
+    {
+      "name": "SPX Marley",
+      "models": 490
+    },
+    {
+      "name": "Stefani",
+      "models": 380
+    },
+    {
+      "name": "Grundfos",
+      "models": 378
+    },
+    {
+      "name": "Trane",
+      "models": 340
+    },
+    {
+      "name": "Carrier",
+      "models": 319
+    },
+    {
+      "name": "Vertiv",
+      "models": 313
+    },
+    {
+      "name": "Airedale",
+      "models": 227
+    },
+    {
+      "name": "York / JCI",
+      "models": 224
+    },
+    {
+      "name": "Daikin",
+      "models": 163
+    },
+    {
+      "name": "Pentair Aurora",
+      "models": 146
+    },
+    {
+      "name": "Mitsubishi MEHITS",
+      "models": 142
+    },
+    {
+      "name": "STULZ",
+      "models": 127
+    },
+    {
+      "name": "Bell & Gossett",
+      "models": 96
+    },
+    {
+      "name": "Ebara",
+      "models": 95
+    },
+    {
+      "name": "nVent Schroff",
+      "models": 85
+    },
+    {
+      "name": "Wilo",
+      "models": 66
+    },
+    {
+      "name": "AAON",
+      "models": 65
+    },
+    {
+      "name": "Schneider Electric",
+      "models": 53
+    }
+  ]
+}
