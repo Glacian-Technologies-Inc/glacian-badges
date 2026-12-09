@@ -2,8 +2,8 @@ name: Sync Upstream
 
 on:
   schedule:
-    # Runs every hour (change to '0 0 * * *' for once a day)
-    - cron: '0 * * * *'
+    # Runs every 30 minutes
+    - cron: '*/30 * * * *'
   # Adds a manual "Run workflow" button in the Actions tab
   workflow_dispatch:
 
