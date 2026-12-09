@@ -1,66 +1,70 @@
 {
-  "timestamp_utc": "2026-12-08T21:01:24.193115+00:00",
-  "total_models": 10124,
+  "timestamp_utc": "2026-12-09T15:44:20.393231+00:00",
+  "total_models": 10610,
   "total_categories": 9,
   "total_manufacturers": 57,
-  "total_manuals": 358,
+  "total_manuals": 376,
   "min_r2": 0.990454,
-  "mean_r2": 0.999748,
+  "mean_r2": 0.999731,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 4013
+      "models": 4028
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 2599
+      "models": 2733
     },
     {
       "name": "Pumps",
-      "models": 958
+      "models": 1136
     },
     {
       "name": "Chiller",
-      "models": 804
+      "models": 857
     },
     {
       "name": "CRAC",
-      "models": 522
+      "models": 539
     },
     {
       "name": "AHU",
-      "models": 455
-    },
-    {
-      "name": "DX Unit",
-      "models": 319
+      "models": 474
     },
     {
       "name": "CRAH",
-      "models": 315
+      "models": 359
+    },
+    {
+      "name": "DX Unit",
+      "models": 338
     },
     {
       "name": "CDU",
-      "models": 139
+      "models": 146
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 3686
+      "models": 3701
     },
     {
       "name": "BAC",
-      "models": 1611
+      "models": 1719
     },
     {
       "name": "SPX Marley",
-      "models": 504
+      "models": 530
     },
     {
       "name": "Airedale",
-      "models": 481
+      "models": 485
+    },
+    {
+      "name": "Carrier",
+      "models": 382
     },
     {
       "name": "Stefani",
@@ -71,15 +75,15 @@
       "models": 380
     },
     {
-      "name": "Trane",
-      "models": 340
-    },
-    {
-      "name": "Carrier",
-      "models": 319
-    },
-    {
       "name": "Vertiv",
+      "models": 375
+    },
+    {
+      "name": "Trane",
+      "models": 361
+    },
+    {
+      "name": "Pentair Aurora",
       "models": 313
     },
     {
@@ -95,16 +99,12 @@
       "models": 158
     },
     {
-      "name": "Pentair Aurora",
-      "models": 146
-    },
-    {
       "name": "STULZ",
       "models": 127
     },
     {
       "name": "Bell & Gossett",
-      "models": 96
+      "models": 107
     },
     {
       "name": "Ebara",
