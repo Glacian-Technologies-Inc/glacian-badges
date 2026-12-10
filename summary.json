@@ -1,48 +1,48 @@
 {
-  "timestamp_utc": "2026-12-09T15:44:20.393231+00:00",
-  "total_models": 10610,
+  "timestamp_utc": "2026-12-10T14:56:46.075682+00:00",
+  "total_models": 11029,
   "total_categories": 9,
-  "total_manufacturers": 57,
-  "total_manuals": 376,
+  "total_manufacturers": 58,
+  "total_manuals": 394,
   "min_r2": 0.990454,
-  "mean_r2": 0.999731,
+  "mean_r2": 0.999728,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 4028
+      "models": 4056
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 2733
+      "models": 2900
     },
     {
       "name": "Pumps",
-      "models": 1136
+      "models": 1274
     },
     {
       "name": "Chiller",
-      "models": 857
+      "models": 868
     },
     {
       "name": "CRAC",
-      "models": 539
+      "models": 557
     },
     {
       "name": "AHU",
-      "models": 474
+      "models": 509
     },
     {
       "name": "CRAH",
-      "models": 359
+      "models": 369
     },
     {
       "name": "DX Unit",
-      "models": 338
+      "models": 344
     },
     {
       "name": "CDU",
-      "models": 146
+      "models": 152
     }
   ],
   "top_vendors": [
@@ -52,35 +52,35 @@
     },
     {
       "name": "BAC",
-      "models": 1719
+      "models": 1769
     },
     {
       "name": "SPX Marley",
-      "models": 530
+      "models": 675
+    },
+    {
+      "name": "Grundfos",
+      "models": 510
     },
     {
       "name": "Airedale",
       "models": 485
     },
     {
+      "name": "Vertiv",
+      "models": 399
+    },
+    {
       "name": "Carrier",
-      "models": 382
+      "models": 396
     },
     {
       "name": "Stefani",
       "models": 380
     },
     {
-      "name": "Grundfos",
-      "models": 380
-    },
-    {
-      "name": "Vertiv",
-      "models": 375
-    },
-    {
       "name": "Trane",
-      "models": 361
+      "models": 372
     },
     {
       "name": "Pentair Aurora",
@@ -92,7 +92,7 @@
     },
     {
       "name": "Daikin",
-      "models": 163
+      "models": 190
     },
     {
       "name": "Mitsubishi MEHITS",
@@ -100,11 +100,11 @@
     },
     {
       "name": "STULZ",
-      "models": 127
+      "models": 134
     },
     {
       "name": "Bell & Gossett",
-      "models": 107
+      "models": 115
     },
     {
       "name": "Ebara",
