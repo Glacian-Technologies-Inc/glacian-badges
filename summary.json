@@ -1,86 +1,86 @@
 {
-  "timestamp_utc": "2026-12-10T14:56:46.075682+00:00",
-  "total_models": 11029,
+  "timestamp_utc": "2026-12-11T17:18:05.465206+00:00",
+  "total_models": 11787,
   "total_categories": 9,
   "total_manufacturers": 58,
-  "total_manuals": 394,
+  "total_manuals": 412,
   "min_r2": 0.990454,
-  "mean_r2": 0.999728,
+  "mean_r2": 0.999727,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 4056
+      "models": 4081
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 2900
+      "models": 3180
     },
     {
       "name": "Pumps",
-      "models": 1274
+      "models": 1335
     },
     {
       "name": "Chiller",
-      "models": 868
+      "models": 946
     },
     {
       "name": "CRAC",
-      "models": 557
-    },
-    {
-      "name": "AHU",
-      "models": 509
+      "models": 593
     },
     {
       "name": "CRAH",
-      "models": 369
+      "models": 558
+    },
+    {
+      "name": "AHU",
+      "models": 554
     },
     {
       "name": "DX Unit",
-      "models": 344
+      "models": 381
     },
     {
       "name": "CDU",
-      "models": 152
+      "models": 159
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 3701
+      "models": 3714
     },
     {
       "name": "BAC",
-      "models": 1769
+      "models": 1942
     },
     {
       "name": "SPX Marley",
-      "models": 675
+      "models": 782
+    },
+    {
+      "name": "Airedale",
+      "models": 670
     },
     {
       "name": "Grundfos",
       "models": 510
     },
     {
-      "name": "Airedale",
-      "models": 485
+      "name": "Carrier",
+      "models": 495
     },
     {
       "name": "Vertiv",
-      "models": 399
+      "models": 403
     },
     {
-      "name": "Carrier",
-      "models": 396
+      "name": "Trane",
+      "models": 384
     },
     {
       "name": "Stefani",
       "models": 380
-    },
-    {
-      "name": "Trane",
-      "models": 372
     },
     {
       "name": "Pentair Aurora",
@@ -92,23 +92,23 @@
     },
     {
       "name": "Daikin",
-      "models": 190
+      "models": 225
+    },
+    {
+      "name": "STULZ",
+      "models": 169
     },
     {
       "name": "Mitsubishi MEHITS",
       "models": 158
     },
     {
-      "name": "STULZ",
-      "models": 134
+      "name": "Ebara",
+      "models": 140
     },
     {
       "name": "Bell & Gossett",
       "models": 115
-    },
-    {
-      "name": "Ebara",
-      "models": 95
     },
     {
       "name": "AAON",
@@ -119,12 +119,12 @@
       "models": 85
     },
     {
-      "name": "Tower Tech",
-      "models": 80
+      "name": "Wilo",
+      "models": 82
     },
     {
-      "name": "Wilo",
-      "models": 66
+      "name": "Tower Tech",
+      "models": 80
     }
   ]
 }
