@@ -1,66 +1,66 @@
 {
-  "timestamp_utc": "2026-12-11T17:18:05.465206+00:00",
-  "total_models": 11787,
+  "timestamp_utc": "2026-12-14T15:11:11.441493+00:00",
+  "total_models": 12136,
   "total_categories": 9,
-  "total_manufacturers": 58,
-  "total_manuals": 412,
+  "total_manufacturers": 60,
+  "total_manuals": 449,
   "min_r2": 0.990454,
-  "mean_r2": 0.999727,
+  "mean_r2": 0.999717,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 4081
+      "models": 4115
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 3180
+      "models": 3210
     },
     {
       "name": "Pumps",
-      "models": 1335
+      "models": 1428
     },
     {
       "name": "Chiller",
-      "models": 946
+      "models": 1006
     },
     {
       "name": "CRAC",
-      "models": 593
-    },
-    {
-      "name": "CRAH",
-      "models": 558
+      "models": 619
     },
     {
       "name": "AHU",
-      "models": 554
+      "models": 583
+    },
+    {
+      "name": "CRAH",
+      "models": 583
     },
     {
       "name": "DX Unit",
-      "models": 381
+      "models": 421
     },
     {
       "name": "CDU",
-      "models": 159
+      "models": 171
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 3714
+      "models": 3724
     },
     {
       "name": "BAC",
-      "models": 1942
+      "models": 1965
     },
     {
       "name": "SPX Marley",
-      "models": 782
+      "models": 813
     },
     {
       "name": "Airedale",
-      "models": 670
+      "models": 680
     },
     {
       "name": "Grundfos",
@@ -72,7 +72,7 @@
     },
     {
       "name": "Vertiv",
-      "models": 403
+      "models": 433
     },
     {
       "name": "Trane",
@@ -84,7 +84,7 @@
     },
     {
       "name": "Pentair Aurora",
-      "models": 313
+      "models": 319
     },
     {
       "name": "York / JCI",
@@ -96,7 +96,7 @@
     },
     {
       "name": "STULZ",
-      "models": 169
+      "models": 183
     },
     {
       "name": "Mitsubishi MEHITS",
@@ -107,24 +107,24 @@
       "models": 140
     },
     {
+      "name": "AAON",
+      "models": 139
+    },
+    {
       "name": "Bell & Gossett",
       "models": 115
     },
     {
-      "name": "AAON",
-      "models": 94
+      "name": "KSB",
+      "models": 105
     },
     {
       "name": "nVent Schroff",
       "models": 85
     },
     {
-      "name": "Wilo",
-      "models": 82
-    },
-    {
-      "name": "Tower Tech",
-      "models": 80
+      "name": "Motivair",
+      "models": 83
     }
   ]
 }
