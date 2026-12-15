@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glacian 3D Equipment Brain — 13,630 Calibrated Models</title>
+<style>
+  :root {
+    --bg: #050912;
+    --panel: rgba(10, 16, 30, 0.84);
+    --panel-border: rgba(56, 189, 248, 0.22);
+    --text: #e6edf3;
+    --muted: #8b9bb4;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --ok: #4ade80;
+    --card: rgba(15, 23, 42, 0.75);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(circle at 52% 48%, #0e1930 0%, #060a14 55%, #03060c 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+  }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #glCanvas, #hudCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #hudCanvas { pointer-events: none; }
+
+  /* Top bar */
+  .topbar {
+    position: fixed; top: 12px; left: 12px; right: 12px; z-index: 20;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    pointer-events: none;
+  }
+  .brand, .controls {
+    pointer-events: auto;
+    background: var(--panel); border: 1px solid var(--panel-border);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 12px; padding: 8px 14px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+  }
+  .brand-title { font-size: 14px; font-weight: 700; letter-spacing: 0.2px; display: flex; align-items: center; gap: 8px; }
+  .pulse-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 10px var(--accent); animation: pulse 2.2s infinite ease-in-out;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.35);opacity:0.55} }
+  .kpis { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .kpi b { color: #f8fafc; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kpi .ok { color: var(--ok); }
+
+  .btn {
+    background: rgba(30, 41, 59, 0.72); color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px;
+    padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: #fff; background: rgba(56, 189, 248, 0.16); }
+  .btn.active { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); color: #fff; box-shadow: 0 0 12px rgba(56,189,248,0.28); }
+  .seg { display: inline-flex; gap: 4px; background: rgba(2,6,23,0.55); padding: 3px; border-radius: 9px; border: 1px solid rgba(148,163,184,0.16); }
+  .seg .btn { border: none; background: transparent; padding: 4px 9px; border-radius: 6px; }
+  .seg .btn.active { background: rgba(56, 189, 248, 0.26); color: #e0f2fe; }
+
+  /* Left sidebar */
+  .sidebar {
+    position: fixed; top: 68px; left: 12px; bottom: 12px; width: 304px; max-width: calc(100vw - 24px);
+    z-index: 18; background: var(--panel); border: 1px solid var(--panel-border);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 12px; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.5); transition: transform 0.22s ease;
+  }
+  .sidebar.collapsed { transform: translateX(calc(-100% - 20px)); }
+  .sb-section { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+  .sb-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
+  .search-input, .select-input {
+    width: 100%; background: rgba(2, 6, 23, 0.72); color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 8px;
+    padding: 7px 10px; font-size: 12.5px; outline: none;
+  }
+  .search-input:focus, .select-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 8px; border-radius: 999px; font-size: 11.5px; cursor: pointer;
+    background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); color: #cbd5e1;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { border-color: rgba(255,255,255,0.45); color: #fff; }
+  .chip.active { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .toggles { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
+  .toggles label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: #cbd5e1; background: rgba(15,23,42,0.55); padding: 4px 8px; border-radius: 7px; border: 1px solid rgba(148,163,184,0.16); }
+  .results-list { flex: 1; overflow-y: auto; padding: 6px 8px; }
+  .res-item {
+    padding: 7px 9px; border-radius: 8px; cursor: pointer; margin-bottom: 4px;
+    border: 1px solid transparent; transition: background 0.12s;
+  }
+  .res-item:hover { background: rgba(56, 189, 248, 0.14); border-color: rgba(56,189,248,0.3); }
+  .res-title { font-size: 12px; font-weight: 600; color: #f1f5f9; word-break: break-word; display: flex; align-items: center; gap: 6px; }
+  .res-sub { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge-lvl { font-size: 9.5px; text-transform: uppercase; padding: 1px 5px; border-radius: 4px; background: rgba(148,163,184,0.18); color: #cbd5e1; }
+
+  /* Right Inspector */
+  .inspector {
+    position: fixed; top: 68px; right: 12px; width: 320px; max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 90px); z-index: 18;
+    background: var(--panel); border: 1px solid var(--panel-border);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 12px; padding: 14px; overflow-y: auto;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+    display: none;
+  }
+  .inspector.visible { display: block; }
+  .ins-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .ins-title { font-size: 14px; font-weight: 700; color: #f8fafc; word-break: break-word; }
+  .ins-type { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
+  .ins-close { background: none; border: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; }
+  .ins-close:hover { color: #fff; }
+  .ins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0; }
+  .stat-box { background: var(--card); border: 1px solid rgba(148,163,184,0.16); border-radius: 8px; padding: 7px 9px; }
+  .stat-k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+  .stat-v { font-size: 13px; font-weight: 700; color: #f8fafc; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .ins-field { margin-top: 8px; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+  .ins-field code {
+    display: block; margin-top: 4px; padding: 6px 8px; border-radius: 7px;
+    background: rgba(2,6,23,0.75); border: 1px solid rgba(148,163,184,0.2);
+    color: #7dd3fc; font-size: 11px; word-break: break-all; font-family: Consolas, monospace;
+    user-select: text;
+  }
+  .ins-link {
+    display: inline-block; margin-top: 10px; padding: 6px 11px; border-radius: 8px;
+    background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.45);
+    color: #7dd3fc; text-decoration: none; font-size: 12px; font-weight: 600;
+  }
+  .ins-link:hover { background: rgba(56,189,248,0.3); color: #fff; }
+  .child-list { margin-top: 10px; max-height: 220px; overflow-y: auto; border-top: 1px solid rgba(148,163,184,0.16); padding-top: 8px; }
+
+  .hint-bar {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 15;
+    background: rgba(10,16,30,0.72); border: 1px solid rgba(148,163,184,0.2);
+    padding: 5px 12px; border-radius: 999px; font-size: 11.5px; color: var(--muted);
+    backdrop-filter: blur(8px); pointer-events: none; white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .sidebar { width: calc(100vw - 24px); top: auto; height: 48vh; bottom: 12px; }
+    .inspector { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; max-height: 50vh; }
+    .hint-bar { display: none; }
+    .kpis { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="glCanvas"></canvas>
+  <canvas id="hudCanvas"></canvas>
+</div>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="pulse-dot"></span>
+    <span class="brand-title">Glacian 3D Equipment Brain</span>
+    <div class="kpis" id="kpiBar"></div>
+  </div>
+  <div class="controls">
+    <div class="seg" id="layoutSeg">
+      <button class="btn active" data-layout="brain">Brain Cortex</button>
+      <button class="btn" data-layout="constellation">Constellation</button>
+      <button class="btn" data-layout="layers">Layers</button>
+    </div>
+    <button class="btn active" id="btnSpin">Auto-Spin</button>
+    <button class="btn" id="btnReset">Reset View</button>
+    <button class="btn" id="btnSidebar">Explorer</button>
+  </div>
+</div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-section">
+    <div class="sb-label"><span>Search Database</span><span id="matchCount"></span></div>
+    <input id="searchInput" class="search-input" type="search" placeholder="Model, OEM, kW, Ton, CFM, manual..." autocomplete="off" />
+  </div>
+  <div class="sb-section">
+    <div class="sb-label"><span>Cortical Categories (9)</span><button class="btn" id="btnClearCat" style="padding:2px 7px;font-size:10.5px;">All</button></div>
+    <div class="chips" id="catChips"></div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label"><span>Global OEM Filter</span></div>
+    <select id="oemSelect" class="select-input"><option value="-1">All Global Manufacturers</option></select>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label"><span>Neural Layers</span></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="chkShell" checked /> Cortex Shell</label>
+      <label><input type="checkbox" id="chkEdges" checked /> Synapses</label>
+      <label><input type="checkbox" id="chkPulses" checked /> Pulses</label>
+      <label><input type="checkbox" id="chkModels" checked /> Neurons</label>
+      <label><input type="checkbox" id="chkLabels" checked /> Labels</label>
+    </div>
+  </div>
+  <div class="results-list" id="resultsList"></div>
+</aside>
+
+<section class="inspector" id="inspector">
+  <div class="ins-head">
+    <div>
+      <div class="ins-type" id="insType"></div>
+      <div class="ins-title" id="insTitle"></div>
+    </div>
+    <button class="ins-close" id="insClose" title="Close">&times;</button>
+  </div>
+  <div id="insBody"></div>
+</section>
+
+<div class="hint-bar">Drag to orbit 360° · Scroll to zoom · Right-drag to pan · Click any neuron to inspect · Press R to reset</div>
+
+<script>
+const BRAIN_DATA = {"mode":"public","timestamp_utc":"2026-12-15T15:09:57.362904+00:00","summary":{"total_models":13630,"total_manuals":482,"total_oems":61,"total_categories":9,"min_r2":0.9905,"mean_r2":0.9997,"max_rmse":0.0219},"categories":[{"name":"Cooling Tower - Dry","color":"#38bdf8","lobe":"Right Parietal Cortex","anchor":[0.5,0.36,0.14],"models":5111,"manuals":53,"oems":16,"min_r2":0.9973,"mean_r2":0.9998,"max_rmse":0.0045},{"name":"Cooling Tower - Wet","color":"#2dd4bf","lobe":"Left Parietal Cortex","anchor":[-0.5,0.36,0.14],"models":3472,"manuals":47,"oems":8,"min_r2":0.9943,"mean_r2":0.9999,"max_rmse":0.0144},{"name":"Pumps","color":"#818cf8","lobe":"Cerebellum & Hydronic Stem","anchor":[0.0,-0.46,-0.62],"models":1441,"manuals":55,"oems":13,"min_r2":0.9905,"mean_r2":0.999,"max_rmse":0.0219},{"name":"Chiller","color":"#f472b6","lobe":"Left Prefrontal Lobe","anchor":[-0.42,0.16,0.78],"models":1075,"manuals":61,"oems":18,"min_r2":0.9986,"mean_r2":0.9999,"max_rmse":0.0072},{"name":"CRAH","color":"#4ade80","lobe":"Right Temporal Lobe","anchor":[0.64,-0.1,-0.02],"models":654,"manuals":55,"oems":17,"min_r2":0.9996,"mean_r2":0.9999,"max_rmse":0.0031},{"name":"CRAC","color":"#fb923c","lobe":"Left Temporal Lobe","anchor":[-0.64,-0.1,-0.02],"models":639,"manuals":54,"oems":13,"min_r2":0.9992,"mean_r2":0.9999,"max_rmse":0.0029},{"name":"AHU","color":"#a78bfa","lobe":"Right Occipital Lobe","anchor":[0.44,0.12,-0.78],"models":625,"manuals":56,"oems":19,"min_r2":0.9963,"mean_r2":0.9992,"max_rmse":0.0085},{"name":"DX Unit","color":"#facc15","lobe":"Left Occipital Lobe","anchor":[-0.44,0.12,-0.78],"models":435,"manuals":55,"oems":13,"min_r2":0.9976,"mean_r2":0.9998,"max_rmse":0.0027},{"name":"CDU","color":"#f87171","lobe":"Right Prefrontal Lobe","anchor":[0.42,0.16,0.78],"models":178,"manuals":46,"oems":12,"min_r2":0.9932,"mean_r2":0.9998,"max_rmse":0.0071}],"oems":[{"id":"Evapco","name":"Evapco","primary_cat":0,"cats":[0,1],"models":3724,"manuals":23,"min_r2":0.9973},{"id":"BAC","name":"BAC","primary_cat":0,"cats":[0,1],"models":3217,"manuals":25,"min_r2":0.9957},{"id":"Airedale","name":"Airedale","primary_cat":3,"cats":[3,4,5,6,8,7],"models":836,"manuals":25,"min_r2":0.9975},{"id":"SPX_Marley","name":"SPX Marley","primary_cat":1,"cats":[1,0],"models":813,"manuals":24,"min_r2":0.9943},{"id":"Grundfos","name":"Grundfos","primary_cat":2,"cats":[2],"models":514,"manuals":11,"min_r2":0.9945},{"id":"Carrier","name":"Carrier","primary_cat":3,"cats":[3,7,6,0,4],"models":495,"manuals":41,"min_r2":0.9963},{"id":"Vertiv","name":"Vertiv","primary_cat":5,"cats":[5,4,8,0,7,3,6],"models":440,"manuals":73,"min_r2":0.9932},{"id":"Trane","name":"Trane","primary_cat":3,"cats":[3,6,7,5,4,0,8],"models":384,"manuals":40,"min_r2":0.997},{"id":"Stefani","name":"Stefani","primary_cat":0,"cats":[0],"models":380,"manuals":1,"min_r2":0.9997},{"id":"Pentair_Aurora","name":"Pentair Aurora","primary_cat":2,"cats":[2],"models":319,"manuals":5,"min_r2":0.9968},{"id":"York_Johnson_Controls","name":"York / JCI","primary_cat":1,"cats":[1,3,7,4,6],"models":243,"manuals":9,"min_r2":0.997},{"id":"Daikin","name":"Daikin","primary_cat":6,"cats":[6,3,7,4,0],"models":225,"manuals":19,"min_r2":0.9975},{"id":"STULZ","name":"STULZ","primary_cat":5,"cats":[5,3,4,8,7,6],"models":183,"manuals":15,"min_r2":0.9984},{"id":"Mitsubishi_Climaveneta","name":"Mitsubishi MEHITS","primary_cat":5,"cats":[5,4,7,3,6],"models":158,"manuals":15,"min_r2":0.9987},{"id":"AAON","name":"AAON","primary_cat":7,"cats":[7,6,3,0],"models":156,"manuals":17,"min_r2":0.9975},{"id":"Ebara","name":"Ebara","primary_cat":2,"cats":[2],"models":140,"manuals":3,"min_r2":0.9966},{"id":"Bell_and_Gossett","name":"Bell & Gossett","primary_cat":2,"cats":[2],"models":115,"manuals":12,"min_r2":0.9905},{"id":"KSB","name":"KSB","primary_cat":2,"cats":[2],"models":105,"manuals":3,"min_r2":0.9968},{"id":"Wilo","name":"Wilo","primary_cat":2,"cats":[2],"models":87,"manuals":4,"min_r2":0.9972},{"id":"nVent_Schroff","name":"nVent Schroff","primary_cat":5,"cats":[5,8,4],"models":85,"manuals":4,"min_r2":0.9999},{"id":"Motivair","name":"Motivair","primary_cat":3,"cats":[3,8,4],"models":83,"manuals":8,"min_r2":0.9996},{"id":"Tower_Tech","name":"Tower Tech","primary_cat":1,"cats":[1,0],"models":80,"manuals":3,"min_r2":0.9993},{"id":"Systemair","name":"Systemair","primary_cat":6,"cats":[6,7,3],"models":77,"manuals":7,"min_r2":0.9975},{"id":"Greenheck","name":"Greenheck","primary_cat":6,"cats":[6,7],"models":63,"manuals":7,"min_r2":0.9967},{"id":"Schneider_Electric","name":"Schneider Electric","primary_cat":3,"cats":[3,5,4,0,8,6],"models":55,"manuals":11,"min_r2":0.9984},{"id":"Data_Aire","name":"Data Aire","primary_cat":5,"cats":[5,4],"models":49,"manuals":5,"min_r2":0.9997},{"id":"Reymsa","name":"Reymsa","primary_cat":1,"cats":[1],"models":49,"manuals":2,"min_r2":0.9997},{"id":"Taco","name":"Taco","primary_cat":2,"cats":[2],"models":49,"manuals":4,"min_r2":0.9955},{"id":"Masterflow","name":"Masterflow","primary_cat":2,"cats":[2],"models":48,"manuals":1,"min_r2":0.9983},{"id":"Dunham_Bush","name":"Dunham Bush","primary_cat":3,"cats":[3],"models":35,"manuals":1,"min_r2":0.9993},{"id":"Guntner","name":"Guntner","primary_cat":0,"cats":[0],"models":34,"manuals":4,"min_r2":0.9993},{"id":"Swegon","name":"Swegon","primary_cat":6,"cats":[6],"models":30,"manuals":2,"min_r2":0.9975},{"id":"Alfa_Laval","name":"Alfa Laval","primary_cat":0,"cats":[0,2],"models":29,"manuals":4,"min_r2":0.9968},{"id":"Lowara_Xylem","name":"Lowara (Xylem)","primary_cat":2,"cats":[2],"models":29,"manuals":4,"min_r2":0.9963},{"id":"Lennox","name":"Lennox","primary_cat":7,"cats":[7,6],"models":28,"manuals":4,"min_r2":0.9984},{"id":"FlaktGroup","name":"FlaktGroup","primary_cat":4,"cats":[4,6,5],"models":24,"manuals":4,"min_r2":0.9987},{"id":"Compu_Aire","name":"Compu Aire","primary_cat":5,"cats":[5,4],"models":20,"manuals":3,"min_r2":0.9997},{"id":"Multistack","name":"Multistack","primary_cat":3,"cats":[3],"models":20,"manuals":2,"min_r2":0.9997},{"id":"ClimateCraft","name":"ClimateCraft","primary_cat":6,"cats":[6],"models":18,"manuals":1,"min_r2":0.9964},{"id":"Armstrong","name":"Armstrong","primary_cat":2,"cats":[2],"models":16,"manuals":4,"min_r2":0.9933},{"id":"LG","name":"LG","primary_cat":6,"cats":[6,3],"models":14,"manuals":2,"min_r2":0.9975},{"id":"Munters","name":"Munters","primary_cat":8,"cats":[8,5,3],"models":14,"manuals":4,"min_r2":0.9997},{"id":"Kelvion","name":"Kelvion","primary_cat":0,"cats":[0],"models":14,"manuals":2,"min_r2":0.9993},{"id":"Delta_Cooling","name":"Delta Cooling","primary_cat":1,"cats":[1],"models":12,"manuals":1,"min_r2":0.9997},{"id":"Delta","name":"Delta","primary_cat":5,"cats":[5,4],"models":11,"manuals":2,"min_r2":0.9999},{"id":"Boyd","name":"Boyd","primary_cat":8,"cats":[8],"models":10,"manuals":2,"min_r2":0.9999},{"id":"Rittal","name":"Rittal","primary_cat":5,"cats":[5,4],"models":10,"manuals":2,"min_r2":0.9999},{"id":"Clivet","name":"Clivet","primary_cat":3,"cats":[3],"models":10,"manuals":1,"min_r2":0.9993},{"id":"KeepRite","name":"KeepRite","primary_cat":0,"cats":[0],"models":10,"manuals":1,"min_r2":0.9997},{"id":"Smardt","name":"Smardt","primary_cat":3,"cats":[3],"models":9,"manuals":1,"min_r2":0.9999},{"id":"Rheem","name":"Rheem","primary_cat":7,"cats":[7],"models":9,"manuals":1,"min_r2":0.9995},{"id":"Sulzer","name":"Sulzer","primary_cat":2,"cats":[2],"models":8,"manuals":2,"min_r2":0.9968},{"id":"Price_Industries","name":"Price Industries","primary_cat":6,"cats":[6],"models":6,"manuals":1,"min_r2":0.9984},{"id":"Chilldyne","name":"Chilldyne","primary_cat":8,"cats":[8],"models":6,"manuals":2,"min_r2":0.9989},{"id":"Eaton","name":"Eaton","primary_cat":8,"cats":[8],"models":5,"manuals":1,"min_r2":0.9999},{"id":"HiRef","name":"HiRef","primary_cat":8,"cats":[8],"models":5,"manuals":2,"min_r2":0.9999},{"id":"Heatcraft","name":"Heatcraft","primary_cat":0,"cats":[0],"models":5,"manuals":1,"min_r2":0.9999},{"id":"Mesan","name":"Mesan","primary_cat":1,"cats":[1],"models":5,"manuals":1,"min_r2":0.9997},{"id":"Peerless_Pump","name":"Peerless Pump","primary_cat":2,"cats":[2],"models":5,"manuals":1,"min_r2":0.9998},{"id":"CaptiveAire","name":"CaptiveAire","primary_cat":6,"cats":[6],"models":4,"manuals":1,"min_r2":1.0},{"id":"Nortek_Air_Solutions","name":"Nortek Air Solutions","primary_cat":4,"cats":[4],"models":3,"manuals":1,"min_r2":1.0}],"families":[["AAON_H3_V3_Series_IOM",6,14,5,9975,72,""],["AAON_M2_Modular_AHU",6,14,3,9976,68,""],["AAON_M2_Series_IOM_2026",6,14,3,9975,72,""],["AAON_RN_Series_AHU",6,14,23,9984,48,""],["Airedale_AireWall_ONE_AHU",6,2,7,9984,47,""],["Airedale_Modular_AHU",6,2,9,9975,72,""],["CaptiveAire_Paragon_Series",6,59,4,10000,8,""],["Carrier_39CQ_AHU",6,5,30,9987,50,""],["Carrier_39HQ_AHU",6,5,8,9975,72,""],["Carrier_40RF_40RU_AHU",6,5,16,9975,72,""],["Carrier_40RLQ_AHU",6,5,6,9975,72,""],["Carrier_Aero_39L",6,5,5,9975,72,""],["Carrier_Aero_39M",6,5,17,9975,72,""],["Carrier_Aero_39MN",6,5,10,9975,72,""],["Carrier_Aero_39S",6,5,4,9975,72,""],["Carrier_Packaged_40RU",6,5,8,9963,85,""],["ClimateCraft_CAHU_FanMatrix",6,38,18,9964,84,""],["Daikin_DDM_E_AHU",6,11,19,9975,72,""],["Daikin_DDM_Series_Catalog",6,11,27,9976,68,""],["Daikin_EU_AHU_Catalogue_2025",6,11,31,9987,50,""],["Daikin_MEA_Modular_AHU_2024",6,11,9,9975,72,""],["Daikin_RoofPak_RAH_RDS",6,11,7,9978,63,""],["Daikin_Vision_CAH_CAC",6,11,21,9990,47,""],["Daikin_Vision_CAH_Cat550_14",6,11,18,9975,72,""],["FlaktGroup_eQ_Prime_AHU",6,35,9,9987,47,""],["Greenheck_AllProduct_AHU_DOAS",6,23,14,9975,72,""],["Greenheck_DGX_Series_AHU",6,23,6,9977,67,""],["Greenheck_DGX_TSU_VSU_AHU",6,23,7,9975,72,""],["Greenheck_IAH_Series",6,23,22,9967,50,""],["Greenheck_MPX_Series",6,23,5,9977,67,""],["Greenheck_Vektor_ERS",6,23,6,9975,72,""],["LG_SingleZone_Vertical_AHU",6,40,9,9975,72,""],["Lennox_CBA38MV_AHU",6,34,7,9984,47,""],["Mitsubishi_Lossnay_LGH_RVX3",6,13,8,9987,47,""],["Price_BCH_Blower_Coil",6,52,6,9984,47,""],["STULZ_CyberHandler2_AHU",6,12,3,9984,47,""],["Schneider_EcoBreeze_Uniflair_AHU",6,24,2,9984,47,""],["Swegon_GoldPX_CX",6,31,17,9975,72,""],["Swegon_GoldRX_Catalog",6,31,13,9975,72,""],["Systemair_Cleva_20_IOM",6,22,6,9975,72,""],["Systemair_Geniox_AHU",6,22,15,9987,47,""],["Systemair_Topvex_Flat_2025",6,22,14,9975,72,""],["Systemair_Topvex_HeatPump_2025",6,22,4,9975,72,""],["Systemair_Topvex_SC_TC_AHU",6,22,10,9978,63,""],["Trane_BlowerCoil_BCX",6,7,10,9977,60,""],["Trane_CLCP_Modular_AHU",6,7,25,9977,67,""],["Trane_ClimateChanger_CLCH_CSAA",6,7,10,9975,72,""],["Trane_ClimateChanger_CSAA",6,7,22,9978,63,""],["Trane_ClimateChanger_CSAA_PRC031D",6,7,6,9975,72,""],["Trane_ClimateChanger_UCCA",6,7,10,9978,63,""],["Trane_MSeries_ClimateChanger",6,7,17,9970,52,""],["Trane_MUA_PRC010C_AHU",6,7,12,9975,72,""],["Trane_Outdoor_MUA_AHU",6,7,6,9990,45,""],["Trane_Performance_ClimateChanger_CLCH",6,7,6,9994,37,""],["Vertiv_Liebert_AHU",6,6,3,9984,47,""],["York_Solution_XT_AHU",6,10,7,9970,52,""],["Airedale_CDU_1MW_Brochure",8,2,4,9999,22,""],["Airedale_CDU_InRow_Skid",8,2,4,9999,27,""],["Boyd_CDU_Liquid_Cooling",8,45,7,10000,7,""],["Boyd_Coolant_Distribution_Units",8,45,3,9999,22,""],["Chilldyne_CDU1500",8,53,3,9999,15,""],["Chilldyne_NegativePressure_CDU_Guide",8,53,3,9989,14,""],["Eaton_Cx_LiquidCooling_CDU",8,54,5,9999,22,""],["HiRef_CDU_Hyperscale_1000_1400",8,55,2,9999,22,""],["HiRef_CDU_LiquidCooling",8,55,3,9999,22,""],["Motivair_CDU_Nov2026",8,20,10,9999,22,""],["Motivair_MCDU_2021",8,20,6,9999,27,""],["Motivair_MCDU_2026_SE",8,20,8,9999,22,""],["Motivair_MCDU_Brochure_2022",8,20,6,9999,22,""],["Munters_LCX_CDU",8,41,5,9999,22,""],["STULZ_CyberCool_PumpTransfer_CDU",8,12,10,10000,10,""],["Schneider_Uniflair_ACFD12_CDU",8,24,2,9999,22,""],["Schneider_Uniflair_Liquid_CDU",8,24,2,10000,10,""],["Trane_TCDU_Series",8,7,3,10000,21,""],["Vertiv_CoolChip_CDU070_Air",8,6,3,9999,22,""],["Vertiv_CoolChip_CDU100",8,6,3,9999,27,""],["Vertiv_CoolChip_CDU100_IC",8,6,2,9999,22,""],["Vertiv_CoolChip_CDU121",8,6,3,9999,22,""],["Vertiv_CoolChip_CDU2300",8,6,3,9995,15,""],["Vertiv_CoolChip_CDU600",8,6,4,9932,23,""],["Vertiv_CoolChip_CDU600_IC",8,6,2,9999,22,""],["Vertiv_CoolChip_CDU_Line",8,6,5,9999,22,""],["Vertiv_CoolChip_CDU_SL80233",8,6,5,9999,22,""],["Vertiv_CoolPhase_CDU_SL71255",8,6,2,9999,22,""],["Vertiv_CoolPhase_CDU_XDM",8,6,2,9993,67,""],["Vertiv_CoolPhase_XDM300",8,6,3,9998,71,""],["Vertiv_Liebert_XDC_CDU",8,6,4,9999,34,""],["Vertiv_Liebert_XDM_CDU",8,6,3,9962,38,""],["Vertiv_Liebert_XDP_CDU",8,6,3,9999,12,""],["Vertiv_Liebert_XDU070",8,6,2,9999,27,""],["Vertiv_Liebert_XDU070_Brochure",8,6,3,9999,22,""],["Vertiv_Liebert_XDU1350",8,6,3,9999,22,""],["Vertiv_Liebert_XDU1350B",8,6,2,9993,67,""],["Vertiv_Liebert_XDU1350_AppGuide",8,6,3,9999,22,""],["Vertiv_Liebert_XDU1350_Commissioning",8,6,4,9999,27,""],["Vertiv_Liebert_XDU450",8,6,3,9999,22,""],["Vertiv_Liebert_XDU450_AppGuide",8,6,3,9999,22,""],["Vertiv_Liebert_XDU450_DS_NA",8,6,4,9989,15,""],["Vertiv_Liebert_XDU_ChipCooling",8,6,3,9999,27,""],["Vertiv_Liebert_XDU_LiquidToAir",8,6,3,9999,22,""],["nVent_RackChiller_CDU",8,19,8,10000,10,""],["nVent_RackChiller_CDU800",8,19,4,9999,22,""],["Airedale_Easicool_Evo2_DX",5,2,36,10000,5,""],["Airedale_Ecotel_FC",5,2,3,9997,19,""],["Airedale_Edge_Catalog",5,2,3,9997,19,""],["Airedale_InRak_v20",5,2,4,9997,19,""],["Airedale_SmartCool_DX",5,2,85,9998,10,""],["Airedale_SmartCool_iDrive_DX",5,2,11,9997,19,""],["CompuAire_System2100_DX_CRAC",5,36,11,9997,19,""],["Data_Aire_Mini_Ceiling_DX",5,25,8,9997,19,""],["Data_Aire_Series_DX_R410A",5,25,8,10000,8,""],["Data_Aire_gForce_GT_DX",5,25,14,9999,11,""],["Delta_InfraSuite_RoomCool_DXA",5,44,8,9999,6,""],["FlaktGroup_Denco_DataCenter_CRAC",5,35,3,9999,6,""],["Climaveneta_MED_DX_CRAC",5,13,12,9997,19,""],["Climaveneta_MID_DX",5,13,10,9997,19,""],["Climaveneta_iAV_DF_DX",5,13,10,9997,19,""],["Climaveneta_tAV_DX",5,13,22,9997,19,""],["Climaveneta_x_AV3_DX",5,13,13,9998,10,""],["Munters_SyCool_Split_400kW",5,41,3,9997,19,""],["Munters_SyCool_Split_500kW",5,41,2,9997,19,""],["Rittal_CRAC_Precision_DX",5,46,5,9999,11,""],["STULZ_CyberAir3_PRO_DX_ASR",5,12,31,9999,11,""],["STULZ_CyberAir_DX",5,12,24,9999,6,""],["STULZ_CyberONE_EC_CRAC",5,12,15,9997,19,""],["STULZ_CyberRow_DX_EngManual",5,12,4,9997,19,""],["Schneider_InRow_SC_TechnicalData",5,24,2,9997,19,""],["Schneider_Uniflair_InRow_ACRD100",5,24,4,9998,15,""],["Schneider_Uniflair_InRow_ACRD300",5,24,5,9997,15,""],["Trane_Mercury_CRAC_DX",5,7,18,9997,19,""],["Trane_RowServer_CRAC_DX",5,7,3,9997,19,""],["Vertiv_CoolPhase_DA050_DA165_SL80190",5,6,6,9997,19,""],["Vertiv_CoolPhase_DS035_105_SL80164",5,6,6,9997,19,""],["Vertiv_CoolPhase_PX011_029_SL80166",5,6,4,9997,19,""],["Vertiv_Liebert_CRV_CRD25_35",5,6,2,9997,19,""],["Vertiv_Liebert_CRV_DX",5,6,5,9996,22,""],["Vertiv_Liebert_DM_CRAC",5,6,5,9997,19,""],["Vertiv_Liebert_DS",5,6,13,9997,19,""],["Vertiv_Liebert_DSE",5,6,7,9996,22,""],["Vertiv_Liebert_DSE_400_500kW",5,6,2,9997,19,""],["Vertiv_Liebert_DSE_50_165kW",5,6,8,9997,19,""],["Vertiv_Liebert_DSE_Medium",5,6,5,10000,0,""],["Vertiv_Liebert_DataMate",5,6,3,9997,19,""],["Vertiv_Liebert_Deluxe_System3_DX",5,6,5,9999,11,""],["Vertiv_Liebert_HPM_DX",5,6,4,9992,29,""],["Vertiv_Liebert_MiniMate2",5,6,4,9998,15,""],["Vertiv_Liebert_MiniMate_Variable",5,6,3,9997,19,""],["Vertiv_Liebert_PDX_Brochure",5,6,21,9998,10,""],["Vertiv_Liebert_PDX_DX",5,6,4,10000,3,""],["Vertiv_Liebert_PDX_PI_Inverter",5,6,24,9996,22,""],["Vertiv_Liebert_PDX_PX_Datablad",5,6,23,9996,22,""],["Vertiv_Liebert_PDX_Small",5,6,4,9998,22,""],["Vertiv_Liebert_PEX3_DX",5,6,8,9997,19,""],["Vertiv_Liebert_PEX4_DX",5,6,10,9997,19,""],["Vertiv_Liebert_PEX_DX",5,6,15,9997,19,""],["nVent_SpectraCool_SlimFit_DX",5,19,71,9999,6,""],["Airedale_AireWall_ONE_Brochure",4,2,3,10000,0,""],["Airedale_Easicool_EZRE_CW",4,2,51,9999,17,""],["Airedale_SmartCool_CW",4,2,10,10000,2,""],["Airedale_SmartCool_CW_V117",4,2,19,10000,2,""],["Airedale_SmartCool_CW_v18",4,2,42,10000,0,""],["Airedale_SmartCool_One_CW",4,2,185,9999,17,""],["Airedale_SmartCool_SalesBrochure",4,2,19,10000,0,""],["Carrier_50CJ_Precision_AC",4,5,11,10000,2,""],["CompuAire_CompuKool_CKC_CW",4,36,4,10000,13,""],["CompuAire_System2000_CW",4,36,5,9999,19,""],["Daikin_Destiny_CAT580",4,11,13,10000,2,""],["Data_Aire_gForce_CW",4,25,17,10000,9,""],["Data_Aire_gForce_IR_CW",4,25,2,9999,29,""],["Delta_InfraSuite_RowCool_CW",4,44,3,10000,2,""],["FlaktGroup_MultiDENCO_TechData",4,35,7,10000,0,""],["FlaktGroup_MultiDenco_CRAH",4,35,5,10000,2,""],["Climaveneta_CCD_RDHX_CW",4,13,4,10000,0,""],["Climaveneta_CRCC_CW",4,13,9,10000,0,""],["Climaveneta_wAV2_CW",4,13,14,10000,0,""],["Climaveneta_wAV3_CW",4,13,7,10000,0,""],["Climaveneta_wAV_HD_CW",4,13,11,10000,0,""],["Climaveneta_w_AV_S_CW",4,13,8,10000,2,""],["Climaveneta_xAV3_i_DW_CW",4,13,9,10000,0,""],["Motivair_ChilledDoor_Rack",4,20,8,10000,0,""],["Nortek_FANWALL_CRAH",4,60,3,10000,0,""],["Rittal_LCP_CW_CRAH",4,46,5,10000,11,""],["STULZ_CeilAir_IOM",4,12,6,10000,0,""],["STULZ_Compact_CWE_Series",4,12,5,9999,15,""],["STULZ_CyberAir3_PRO_CW",4,12,7,10000,0,""],["STULZ_CyberAir_CW",4,12,5,10000,9,""],["STULZ_CyberOne_CW_EngManual",4,12,4,10000,0,""],["STULZ_CyberRow_CW_Brochure",4,12,4,9999,13,""],["STULZ_CyberRow_CW_IOM",4,12,2,10000,0,""],["Schneider_Uniflair_InRow_ACRC600",4,24,6,10000,8,""],["Schneider_Uniflair_InRow_ACRC600_Guide",4,24,3,10000,0,""],["Trane_BlowerCoil_BCHD_BCVD",4,7,17,10000,2,""],["Trane_RowServer_CRAH_CW",4,7,2,10000,0,""],["Vertiv_CoolLoop_ThermalWall_SL80374",4,6,7,10000,0,""],["Vertiv_EnergyLabs_Custom_CHW",4,6,4,10000,0,""],["Vertiv_Liebert_CRV_CW",4,6,3,10000,0,""],["Vertiv_Liebert_CRV_Plus_CW",4,6,4,10000,11,""],["Vertiv_Liebert_CRV_Row_CW",4,6,6,10000,0,""],["Vertiv_Liebert_CW",4,6,3,10000,0,""],["Vertiv_Liebert_CW440",4,6,3,9996,31,""],["Vertiv_Liebert_CWA",4,6,5,9999,22,""],["Vertiv_Liebert_CW_305_415_UG",4,6,3,10000,0,""],["Vertiv_Liebert_CW_38_181_IOM",4,6,10,10000,13,""],["Vertiv_Liebert_CW_SL18061",4,6,10,10000,9,""],["Vertiv_Liebert_Deluxe_System3_CW",4,6,5,10000,11,""],["Vertiv_Liebert_PCW",4,6,4,10000,0,""],["Vertiv_Liebert_PCW_Small",4,6,3,9999,22,""],["Vertiv_Liebert_PDX_PCW_CW",4,6,4,9996,31,""],["Vertiv_Liebert_PEX_Plus_CW",4,6,34,10000,13,""],["York_YDFC_HighStatic_CW",4,10,9,10000,2,""],["nVent_RackChiller_RDHX_PRO_CW",4,19,2,10000,2,""],["AAON_LL_Series_Chiller",3,14,12,10000,13,""],["Airedale_DeltaChill_2025",3,2,51,10000,10,""],["Airedale_DeltaChill_Chiller",3,2,101,9996,19,""],["Airedale_EcoChill_020_202_TM",3,2,11,10000,10,""],["Airedale_EcoChill_282_754_TM",3,2,5,9996,19,""],["Airedale_OptiChill_FreeCool",3,2,2,9996,19,""],["Airedale_TurboChill_DCS_2025",3,2,3,10000,10,""],["Airedale_TurboChill_R134a",3,2,163,10000,16,""],["Carrier_19PV_MagBearing_Chiller",3,5,12,10000,10,""],["Carrier_30KA_AirCooled_Chiller",3,5,22,10000,10,""],["Carrier_AquaEdge_19DV",3,5,10,10000,10,""],["Carrier_AquaEdge_19XR",3,5,5,10000,10,""],["Carrier_AquaEdge_23XRV_10PD",3,5,30,9986,72,""],["Carrier_AquaForce_30HXC",3,5,5,10000,11,""],["Carrier_AquaForce_30XA_Chiller",3,5,20,10000,9,""],["Carrier_AquaForce_30XV",3,5,15,10000,10,""],["Carrier_AquaForce_30XW",3,5,13,10000,10,""],["Carrier_AquaForce_30XW_MY",3,5,66,9997,20,""],["Carrier_AquaSnap_30MP",3,5,6,10000,8,""],["Carrier_AquaSnap_30RAP",3,5,9,9999,25,""],["Carrier_AquaSnap_30RB",3,5,6,9999,30,""],["Carrier_AquaSnap_30RC_065_252",3,5,23,9995,45,""],["Clivet_WTHT_AHD_MagBearing",3,47,10,9993,16,""],["Daikin_Magnitude_WMC",3,11,12,9999,30,""],["Daikin_Magnitude_WMC_WME_Brochure",3,11,8,9999,30,""],["Daikin_Magnitude_WME",3,11,5,9998,11,""],["Daikin_Pathfinder_AWV",3,11,10,9999,9,""],["Daikin_Trailblazer_AGZ",3,11,7,9996,48,""],["Dunham_Bush_DCLCD_Centrifugal",3,29,35,9993,16,""],["LG_Inverter_Scroll_ACHH",3,40,5,9996,43,""],["Climaveneta_i_FX2_G05_Y",3,13,9,9996,19,""],["Motivair_MLC_Chiller",3,20,16,9996,19,""],["Motivair_MLT_Centricor_Chiller",3,20,11,9996,19,""],["Motivair_MPC_W_Chiller",3,20,18,9997,19,""],["Multistack_HSS_HeatRecovery",3,37,8,9997,19,""],["Multistack_MS_X_Modular",3,37,12,10000,13,""],["Munters_Geoclima_TMA_Circlemiser",3,41,4,10000,10,""],["STULZ_CyberCool2_Chiller",3,12,56,9996,19,""],["Schneider_Uniflair_BREC_BREF_Chiller",3,24,14,9996,19,""],["Schneider_Uniflair_HP_Chillers",3,24,9,10000,15,""],["Smardt_T_Class_Centrifugal",3,49,9,9999,34,""],["Systemair_SyScroll_Air_Chiller",3,22,12,9996,19,""],["Trane_Agility_HDWA",3,7,3,10000,10,""],["Trane_Ascend_ACR",3,7,6,9997,37,""],["Trane_Ascend_ACX",3,7,8,9996,48,""],["Trane_CGAD_Scroll_Chiller",3,7,12,9998,22,""],["Trane_CGAM_Scroll_Chiller",3,7,14,10000,10,""],["Trane_CenTraVac_CTV_PRC021B",3,7,8,10000,10,""],["Trane_CenTraVac_CVHH_CDHF",3,7,4,9999,25,""],["Trane_EarthWise_CenTraVac_CVHE_CVHF",3,7,6,10000,10,""],["Trane_Optimus_RTHD_Chiller",3,7,23,10000,10,""],["Trane_SeriesR_RTWD",3,7,13,10000,10,""],["Trane_Series_E_CenTraVac",3,7,4,10000,9,""],["Trane_Series_R_RTHD",3,7,4,10000,10,""],["Trane_Sintesis_RTAF",3,7,14,9998,22,""],["Trane_Thermafit_Modular",3,7,7,9993,16,""],["Vertiv_Liebert_HPC_S_Chiller",3,6,5,9996,19,""],["York_YCWL_Scroll_Chiller",3,10,19,9996,32,""],["York_YK_Centrifugal",3,10,17,9999,23,""],["York_YVAA_AirCooled_Screw",3,10,22,9999,22,""],["York_YZ_MagneticBearing_Chiller",3,10,26,10000,14,""],["AAON_FZ_Series_FluidCooler",0,14,2,9993,23,""],["AlfaLaval_BlueReverse_DryCooler",0,32,12,9991,44,""],["AlfaLaval_Optigo_DryCoolers",0,32,6,9993,23,""],["Alfa_Laval_AlfaBlue_Power_BDP",0,32,5,9992,30,""],["BAC_DFCV_RDFCV_DryCooler",0,1,5,9997,30,""],["BAC_FXV_Closed_Circuit",0,1,8,9992,30,""],["BAC_FXV_ED_2023",0,1,472,9997,30,""],["BAC_FXV_PAHBvi_ClosedCircuit",0,1,472,9997,30,""],["BAC_PF2_Closed_Circuit",0,1,476,9992,30,""],["BAC_PFi_ED_2023",0,1,363,9997,30,""],["BAC_SeriesVCCCT_ED_2023",0,1,153,9997,30,""],["BAC_TrilliumSeries_FluidCooler",0,1,10,9993,23,""],["BAC_Trillium_TDFS_DryCooler",0,1,16,9997,30,""],["BAC_Trillium_TRFS_Handbook_2026",0,1,8,9997,30,""],["BAC_Trillium_TRF_Cooler",0,1,23,9997,30,""],["Carrier_Gemini_09DP",0,5,13,9993,23,""],["Daikin_RCS_Condenser_CAT222",0,11,12,9993,23,""],["Evapco_ATWB_Brochure_221E",0,0,791,9997,30,""],["Evapco_ATWB_EngData_2026",0,0,4,9997,30,""],["Evapco_CCC_ClosedCircuit_2025",0,0,6,9993,23,""],["Evapco_ESW4_ClosedCircuit",0,0,1034,9993,23,""],["Evapco_ESWA_Closed_Circuit",0,0,4,9999,22,""],["Evapco_ESWB_ClosedCircuit",0,0,353,9997,30,""],["Evapco_EcoAir_Apex",0,0,3,9998,29,""],["Evapco_EcoAir_DoubleStack",0,0,12,9998,29,""],["Evapco_EcoAir_Layout_EU320E",0,0,13,9973,45,""],["Evapco_LSWE_LRWB_DryClosedCircuit",0,0,193,9993,23,""],["Evapco_ecoAir_EAVW_Series",0,0,6,9997,30,""],["Evapco_ecoAir_FlatCoil_EAFCD",0,0,4,9997,30,""],["Evapco_ecoAir_Series",0,0,4,9993,23,""],["Evapco_eco_ATWB_EngData_2026",0,0,4,9997,30,""],["Evapco_eco_Air_Brochure_2026",0,0,2,9997,30,""],["Guntner_GFH_Drycooler",0,30,5,9996,35,""],["Guntner_GFW_V_Drycooler",0,30,22,9993,23,""],["Guntner_VShape_Vario",0,30,4,9997,30,""],["Guntner_V_Shape_DryCooler",0,30,3,9997,30,""],["Heatcraft_AirCooled_Condensers",0,56,5,9999,11,""],["KeepRite_KDF_DryCooler",0,48,10,9997,30,""],["Kelvion_LV_T_LV_L_DryCooler",0,42,9,9993,23,""],["Kelvion_PLB_DryCoolers",0,42,5,9993,23,""],["SPX_Marley_DC_FluidCooler_25",0,3,6,9997,30,""],["SPX_Marley_DT_FluidCooler",0,3,50,9993,23,""],["SPX_Marley_MC_FluidCooler_11_2",0,3,24,9997,30,""],["SPX_Marley_MH_FluidCooler",0,3,6,9997,30,""],["SPX_Marley_OlympusMAX_CTI",0,3,8,9997,30,""],["SPX_Recold_JW_Tech",0,3,24,9997,30,""],["Schneider_Uniflair_ACHU300_Drycooler",0,24,6,9993,23,""],["Stefani_Zonda_DryCooler",0,8,380,9997,30,""],["TowerTech_TTCC_HybridCooler",0,21,2,9993,23,""],["Trane_IntelliCore_CAUK",0,7,9,9993,23,""],["Vertiv_Liebert_DD_UG_DryCooler",0,6,27,9997,30,""],["Vertiv_Liebert_Drycooler_DD",0,6,13,9997,30,""],["Vertiv_Liebert_MC_Microchannel",0,6,4,9997,30,""],["BAC_FXT_Open_Tower",1,1,22,10000,3,""],["BAC_FullLine_CT",1,1,6,9997,45,""],["BAC_PT2_ED_2023",1,1,93,10000,3,""],["BAC_PT2_Tower",1,1,47,10000,2,""],["BAC_PTE_Open_Tower",1,1,108,9999,18,""],["BAC_Series3000_ED_2023",1,1,129,10000,3,""],["BAC_Series3000_EngineeringData",1,1,40,10000,3,""],["BAC_SeriesVCT_ED_2023",1,1,34,10000,3,""],["BAC_Series_1500_Catalogue_II",1,1,173,9996,48,""],["BAC_Series_1500_OM",1,1,3,10000,3,""],["BAC_Series_3000",1,1,292,9997,45,""],["BAC_Series_3000_2024",1,1,178,10000,3,""],["BAC_Series_5000_OM",1,1,20,10000,3,""],["BAC_Series_V_Tower",1,1,66,9957,123,""],["Delta_TM_Series",1,43,12,9997,45,""],["EVAPCO_AT_Series",1,0,4,10000,3,""],["Evapco_AT25_Engineering",1,0,1056,10000,3,""],["Evapco_AT_Atlas_CT",1,0,42,10000,3,""],["Evapco_AT_Cooling_Tower",1,0,5,9997,28,""],["Evapco_AT_Counterflow_Towers",1,0,5,10000,3,""],["Evapco_AXS_Crossflow_2024",1,0,75,10000,4,""],["Evapco_LSTE_LPT",1,0,99,10000,2,""],["Evapco_LSWE_LRWB_Series",1,0,5,9995,38,""],["Mesan_Induced_Draft_Towers",1,57,5,9997,25,""],["Reymsa_HRFG_Series",1,26,43,9997,46,""],["Reymsa_RT_Brochure_Eng",1,26,6,10000,3,""],["SPX_Marley_AV6800_Series",1,3,4,9995,38,""],["SPX_Marley_Aquatower_AQ13",1,3,13,10000,3,""],["SPX_Marley_Aquatower_Series",1,3,6,9974,36,""],["SPX_Marley_MCW_Series",1,3,7,9997,25,""],["SPX_Marley_MCW_TS19",1,3,65,10000,3,""],["SPX_Marley_MDE_Everest",1,3,4,10000,3,""],["SPX_Marley_MD_Counterflow",1,3,64,10000,2,""],["SPX_Marley_NC8300_LEL",1,3,145,10000,3,""],["SPX_Marley_NC8400_LEL",1,3,107,9997,42,""],["SPX_Marley_NC_Alpha_NCA",1,3,26,9999,18,""],["SPX_Marley_NC_Fiberglass",1,3,104,10000,3,""],["SPX_Marley_NC_Spec19",1,3,10,9997,45,""],["SPX_Marley_NC_Steel",1,3,7,10000,3,""],["SPX_Marley_NC_Steel_TECH23",1,3,98,9967,40,""],["SPX_Marley_NX_Series",1,3,5,9943,144,""],["SPX_Marley_QuadraFlow_20000",1,3,7,9976,88,""],["SPX_Marley_Series10_CT",1,3,16,10000,3,""],["SPX_Marley_Sigma_Steel",1,3,7,10000,3,""],["TowerTech_TTXL_Series",1,21,38,9997,45,""],["TowerTech_TTXR_Series",1,21,40,10000,4,""],["York_Frick_ECOSS_EvapCondenser",1,10,131,9997,45,""],["AAON_CF_Series_IOM_2026",7,14,19,9995,5,""],["AAON_RN_DX_2024",7,14,19,9995,5,""],["AAON_RN_Series_IOM_2026",7,14,5,9995,5,""],["AAON_RQ_NextGen_R454B_RTU",7,14,4,9989,17,""],["AAON_RQ_Series_IOM_2026",7,14,4,9995,5,""],["AAON_RQ_Series_RTU",7,14,5,9995,5,""],["AAON_RZ_Series_IOM_2026",7,14,5,9995,5,""],["AAON_RZ_Series_RTU",7,14,5,9995,5,""],["AAON_SA_SB_Packaged_DX",7,14,21,9995,5,""],["AAON_SA_Series_IOM_2026",7,14,11,9995,5,""],["AAON_SB_Series_IOM_2026",7,14,10,9995,5,""],["Airedale_EasiCool_EZRE_DX",7,2,5,9995,5,""],["Carrier_SplitSystems_EU2022",7,5,33,9990,27,""],["Carrier_WeatherExpert_48LC",7,5,4,9995,5,""],["Carrier_WeatherExpert_48_50JC",7,5,7,9994,6,""],["Carrier_WeatherExpert_50LC_04_06",7,5,3,9995,5,""],["Carrier_WeatherExpert_50LC_12_23Ton",7,5,5,9995,5,""],["Carrier_WeatherMaker_48KC_04_06",7,5,3,9995,5,""],["Carrier_WeatherMaker_48TC_6_15Ton",7,5,9,9995,5,""],["Carrier_WeatherMaker_50TC",7,5,6,9993,7,""],["Carrier_WeatherMaster_48HC",7,5,5,9995,5,""],["Carrier_WeatherMaster_48QE",7,5,4,9993,7,""],["Carrier_WeatherMaster_48_50FC_20_30",7,5,8,9989,17,""],["Carrier_WeatherMaster_48_50FC_8_14",7,5,8,9989,17,""],["Carrier_WeatherMaster_48_50GC",7,5,12,9990,7,""],["Carrier_WeatherMaster_48_50GE_7_14",7,5,10,9976,17,""],["Carrier_WeatherMaster_50GCQ",7,5,5,9995,5,""],["Carrier_WeatherMaster_50GEQ",7,5,3,9995,16,""],["Daikin_DRH_HeatPump_RTU",7,11,4,9995,5,""],["Daikin_Entra_WallMount_DX",7,11,4,9990,27,""],["Daikin_Rebel_DPS",7,11,7,9995,5,""],["Daikin_Rebel_DPS_Series",7,11,6,9995,5,""],["Daikin_VRV_IV_HeatPump_DX",7,11,5,9988,9,""],["Greenheck_Packaged_DX_MUA",7,23,3,9995,5,""],["Lennox_Energence_LGH_Ultra",7,34,12,9995,5,""],["Lennox_Landmark_KCA",7,34,5,9990,10,""],["Lennox_TClass_HeatPump",7,34,4,9990,10,""],["Mitsubishi_P_Series_DX",7,13,12,9995,5,""],["Rheem_Commercial_RKKL_B",7,50,9,9995,5,""],["STULZ_MiniSpace_EC_DX",7,12,7,9995,5,""],["Systemair_RoofTAir_RTL_RTH_DX",7,22,16,9995,5,""],["Trane_Foundation_RT_PRC125A",7,7,4,9995,5,""],["Trane_Odyssey_Split_60Hz",7,7,7,9995,5,""],["Trane_Precedent_DX",7,7,7,9995,5,""],["Trane_Precedent_HeatPump_DX",7,7,7,9989,17,""],["Trane_Precedent_RT_PRC023AY",7,7,13,9995,5,""],["Trane_Precedent_RT_PRC105A",7,7,9,9976,17,""],["Trane_Precedent_UHE_2026",7,7,12,9995,5,""],["Trane_Precedent_WSJ_DSJ_12_25Ton",7,7,8,9995,5,""],["Trane_Voyager_3_DX",7,7,5,10000,0,""],["Trane_Voyager_II_60Hz",7,7,10,9995,5,""],["Vertiv_Liebert_MiniMate2_DX",7,6,5,9995,5,""],["Vertiv_Liebert_PFD_Condensing",7,6,4,9988,9,""],["York_Predator_ZH_RTU",7,10,8,9995,5,""],["York_YRK1_Large_RTU",7,10,4,9995,5,""],["AlfaLaval_Pump_Handbook_2026",2,32,6,9968,143,""],["Armstrong_DE_4300",2,39,4,9933,133,""],["Armstrong_DesignEnvelope_4300",2,39,4,9937,120,""],["Armstrong_Design_Envelope_4300_4380",2,39,4,9981,111,""],["Armstrong_Series_4030",2,39,4,9948,168,""],["Bell_Gossett_Series_1510_B207H",2,16,8,9990,81,""],["Bell_Gossett_Series_80",2,16,5,9929,150,""],["Bell_Gossett_Series_90",2,16,3,9911,146,""],["Bell_Gossett_Series_e1510",2,16,4,9984,71,""],["Bell_Gossett_Series_e1531",2,16,8,9905,111,""],["Bell_Gossett_Series_e80",2,16,8,9919,200,""],["Bell_Gossett_Series_e80SCXL",2,16,5,9977,159,""],["Bell_Gossett_Series_e90",2,16,15,9967,166,""],["Bell_Gossett_Series_e90E",2,16,11,9983,111,""],["Bell_Gossett_e1531",2,16,4,9967,105,""],["Bell_Gossett_e60_Pumps",2,16,40,9996,52,""],["Bell_Gossett_e80",2,16,4,9962,112,""],["Ebara_3_Series_60Hz",2,15,66,9988,87,""],["Ebara_FSA_EndSuction_Pumps",2,15,29,9966,150,""],["Ebara_GS_EndSuction_Curves",2,15,45,9985,92,""],["Grundfos_AC_50Hz",2,4,4,9983,105,""],["Grundfos_CRE_CRIE_CRNE",2,4,263,9998,31,""],["Grundfos_CR_CRI_CRN_Series",2,4,10,9969,193,""],["Grundfos_CR_CRN_50Hz_Curves",2,4,130,9989,84,""],["Grundfos_Hydro_MPC_CR",2,4,11,9984,103,""],["Grundfos_MQ_Booster",2,4,2,9945,164,""],["Grundfos_NB_NK_EN733_FastTrack",2,4,46,9979,120,""],["Grundfos_NK_NKG_Series",2,4,10,9994,63,""],["Grundfos_PACO_Series",2,4,6,9982,99,""],["Grundfos_TP_TPE_Series",2,4,9,9978,149,""],["Grundfos_UP_60Hz_Pumps",2,4,23,9969,141,""],["KSB_Etaline_Series",2,17,20,9986,96,""],["KSB_Etanorm_Series",2,17,8,10000,0,""],["KSB_KWP_Characteristic_Curves",2,17,77,9968,142,""],["Goulds_NPE_60Hz_Series",2,33,6,9963,89,""],["Lowara_eSV_60Hz_Series",2,33,11,9991,30,""],["Xylem_eHM_60Hz_Series",2,33,6,9995,52,""],["Xylem_eXC_DoubleSuction_60Hz",2,33,6,9997,26,""],["Masterflow_Bakerflow_SW",2,28,48,9983,103,""],["Peerless_Model_AEF_Series",2,58,5,9998,13,""],["Pentair_Aurora_411_483_SplitCase",2,9,34,9979,128,""],["Pentair_Aurora_420_SplitCase",2,9,7,9995,30,""],["Pentair_Aurora_912_410_Series",2,9,105,9993,64,""],["Pentair_FairbanksNijhuis_PVMX",2,9,167,9973,124,""],["Pentair_Hydromatic_Curves",2,9,6,9968,142,""],["Sulzer_Ahlstar_EndSuction",2,51,4,9968,142,""],["Sulzer_Pumps_SalesProgram",2,51,4,9983,105,""],["Taco_CI_Series_60Hz",2,27,28,9984,101,""],["Taco_Commercial_300",2,27,9,9995,64,""],["Taco_FI_Series_60Hz",2,27,7,10000,2,""],["Taco_TA_BaseMounted_Series",2,27,5,9955,219,""],["Wilo_CronoNorm_NL_60Hz",2,18,56,9997,36,""],["Wilo_OEM_Solutions_2020",2,18,5,9983,105,""],["Wilo_Stratos_Circulators",2,18,10,9988,100,""],["Wilo_USA_Product_Guide",2,18,16,9972,143,""]],"models":[]};
+
+(function () {
+  "use strict";
+
+  const glCanvas = document.getElementById("glCanvas");
+  const hudCanvas = document.getElementById("hudCanvas");
+  const hudCtx = hudCanvas.getContext("2d");
+
+  const summary = BRAIN_DATA.summary;
+  const categories = BRAIN_DATA.categories;
+  const oems = BRAIN_DATA.oems;
+  const families = BRAIN_DATA.families;
+  const rawModels = BRAIN_DATA.models || [];
+  const isFullMode = BRAIN_DATA.mode === "full" && rawModels.length > 0;
+
+  // Populate KPI bar
+  document.getElementById("kpiBar").innerHTML =
+    `<span class="kpi"><b>${summary.total_models.toLocaleString()}</b> Models</span>` +
+    `<span class="kpi"><b>${summary.total_manuals.toLocaleString()}</b> Manuals</span>` +
+    `<span class="kpi"><b>${summary.total_oems}</b> OEMs</span>` +
+    `<span class="kpi"><b>${summary.total_categories}</b> Categories</span>` +
+    `<span class="kpi">Min R² <b class="ok">${summary.min_r2.toFixed(4)}</b></span>`;
+
+  // Deterministic PRNG (Mulberry32)
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function hashStr(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function hexToRgb(hex) {
+    const n = parseInt(hex.replace("#", ""), 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+
+  // Parametric anatomical brain surface point (dual-hemisphere)
+  function brainShellPoint(hemi, u, v) {
+    const su = Math.sin(u), cu = Math.cos(u), cv = Math.cos(v), sv = Math.sin(v);
+    const sx = Math.abs(su * cv), sy = cu, sz = su * sv;
+    const frontalTaper = 1.0 - 0.16 * Math.pow(Math.max(0, sz), 2);
+    const temporalBulge = 1.0 + 0.14 * Math.exp(-Math.pow((sz + 0.05) / 0.45, 2)) * Math.exp(-Math.pow((sy + 0.18) / 0.40, 2));
+    const gyri = 1.0 + 0.038 * Math.sin(9.0 * sz + 4.0 * sy) * Math.cos(8.0 * sx + 3.0 * sz);
+    const fissure = 0.055 + 0.03 * Math.max(0, sy);
+    let x = hemi * (fissure + sx * 0.52 * frontalTaper * temporalBulge * gyri);
+    let y = (sy * 0.67 * (1.0 - 0.10 * sz * sz) * gyri) + 0.08;
+    const z = sz * 1.18 * gyri;
+    if (y < -0.28) y = -0.28 + (y + 0.28) * 0.55;
+    return [x, y, z];
+  }
+
+  // Build unified node table:
+  // Levels: 0=Core, 1=Category, 2=OEM, 3=Manual Family, 4=Model (or representative neural cloud in public mode)
+  const nodes = [];
+  const edges = []; // [srcIdx, dstIdx, kind] kind: 0=core-cat, 1=cat-oem, 2=cross-oem, 3=oem-fam
+  const catNodeIds = [];
+  const oemNodeIds = [];
+  const famNodeIds = [];
+
+  function addNode(obj) {
+    const id = nodes.length;
+    obj.id = id;
+    nodes.push(obj);
+    return id;
+  }
+
+  // 0. Core Thalamus
+  const coreId = addNode({
+    level: 0,
+    label: "Glacian Equipment Brain",
+    sub: `${summary.total_models.toLocaleString()} calibrated models across ${summary.total_oems} OEMs`,
+    catIdx: -1, oemIdx: -1, famIdx: -1, modelIdx: -1,
+    color: [0.97, 0.99, 1.0], hex: "#f8fafc", baseSize: 19.0,
+    posBrain: [0.0, -0.08, 0.0],
+    posConst: [0.0, 0.0, 0.0],
+    posLayer: [0.0, 0.85, 0.0],
+  });
+
+  // 1. 9 Categories
+  categories.forEach((c, ci) => {
+    const rgb = hexToRgb(c.color);
+    const a = c.anchor;
+    // Fibonacci sphere for Constellation
+    const phi = Math.acos(1 - 2 * (ci + 0.5) / categories.length);
+    const theta = Math.PI * (1 + Math.sqrt(5)) * ci;
+    const rC = 0.56;
+    const lx = ((ci - (categories.length - 1) / 2) / 4.2) * 1.15;
+    const lz = (ci % 2 === 0 ? 0.26 : -0.26);
+    const nid = addNode({
+      level: 1,
+      label: c.name,
+      sub: `${c.lobe} · ${c.models.toLocaleString()} models · ${c.manuals} manuals`,
+      catIdx: ci, oemIdx: -1, famIdx: -1, modelIdx: -1,
+      color: rgb, hex: c.color,
+      baseSize: 10.5 + 5.5 * Math.sqrt(c.models / Math.max(1, summary.total_models)),
+      posBrain: [a[0], a[1], a[2]],
+      posConst: [rC * Math.sin(phi) * Math.cos(theta), rC * Math.cos(phi), rC * Math.sin(phi) * Math.sin(theta)],
+      posLayer: [lx, 0.42, lz],
+    });
+    catNodeIds.push(nid);
+    edges.push([coreId, nid, 0]);
+  });
+
+  // 2. 61 OEMs
+  const oemPerCatCounter = new Array(categories.length).fill(0);
+  oems.forEach((o, oi) => {
+    const ci = o.primary_cat;
+    const cNode = nodes[catNodeIds[ci]];
+    const rgb = hexToRgb(categories[ci].color);
+    const k = oemPerCatCounter[ci]++;
+    const rng = mulberry32(hashStr("oem:" + o.id));
+    const ang = k * 2.39996 + rng() * 0.4;
+    const elev = (rng() - 0.5) * 0.9;
+    const distB = 0.14 + 0.16 * Math.sqrt((k + 1) / 10);
+    let bx = cNode.posBrain[0] + Math.cos(ang) * distB;
+    let by = cNode.posBrain[1] + elev * distB * 0.85;
+    let bz = cNode.posBrain[2] + Math.sin(ang) * distB * 1.15;
+    if (Math.abs(cNode.posBrain[0]) > 0.15) {
+      const sgn = cNode.posBrain[0] > 0 ? 1 : -1;
+      if (bx * sgn < 0.08) bx = sgn * (0.08 + Math.abs(bx) * 0.3);
+    }
+
+    // Constellation: orbit around primary category
+    const rO = 0.24 + 0.14 * rng();
+    const cx = cNode.posConst[0] * 1.55 + Math.cos(ang) * rO;
+    const cy = cNode.posConst[1] * 1.55 + (rng() - 0.5) * rO * 1.3;
+    const cz = cNode.posConst[2] * 1.55 + Math.sin(ang) * rO;
+
+    // Layer tier 2
+    const lAng = (oi / Math.max(1, oems.length)) * Math.PI * 2;
+    const lRad = 0.45 + 0.58 * ((oi % 3) / 2);
+
+    const nid = addNode({
+      level: 2,
+      label: o.name,
+      sub: `${o.models.toLocaleString()} models · ${o.manuals} manuals · ${o.cats.length} cat.`,
+      catIdx: ci, oemIdx: oi, famIdx: -1, modelIdx: -1,
+      color: [Math.min(1, rgb[0] * 1.08 + 0.08), Math.min(1, rgb[1] * 1.08 + 0.08), Math.min(1, rgb[2] * 1.08 + 0.08)],
+      hex: categories[ci].color,
+      baseSize: 6.0 + 4.8 * Math.sqrt(o.models / Math.max(1, oems[0].models)),
+      posBrain: [bx, by, bz],
+      posConst: [cx, cy, cz],
+      posLayer: [Math.cos(lAng) * lRad, 0.02, Math.sin(lAng) * lRad],
+    });
+    oemNodeIds.push(nid);
+    edges.push([catNodeIds[ci], nid, 1]);
+    // Corpus callosum cross-lobe links for multi-category OEMs
+    for (let j = 1; j < o.cats.length; j++) {
+      edges.push([catNodeIds[o.cats[j]], nid, 2]);
+    }
+  });
+
+  // 3. 482 Manual Families
+  families.forEach((f, fi) => {
+    const [fid, ci, oi, mCount] = f;
+    const cNode = nodes[catNodeIds[ci]];
+    const oNode = nodes[oemNodeIds[oi]];
+    const rgb = hexToRgb(categories[ci].color);
+    const rng = mulberry32(hashStr("fam:" + fid));
+    const th = rng() * Math.PI * 2;
+    const ph = Math.acos(2 * rng() - 1);
+    const rad = 0.08 + 0.14 * Math.cbrt(rng());
+
+    // Blend between category lobe & OEM hub so manuals live inside their true cortical category
+    const baseBx = cNode.posBrain[0] * 0.62 + oNode.posBrain[0] * 0.38;
+    const baseBy = cNode.posBrain[1] * 0.62 + oNode.posBrain[1] * 0.38;
+    const baseBz = cNode.posBrain[2] * 0.62 + oNode.posBrain[2] * 0.38;
+    let bx = baseBx + rad * Math.sin(ph) * Math.cos(th);
+    const by = baseBy + rad * Math.cos(ph) * 0.85;
+    const bz = baseBz + rad * Math.sin(ph) * Math.sin(th) * 1.15;
+    if (Math.abs(cNode.posBrain[0]) > 0.15) {
+      const sgn = cNode.posBrain[0] > 0 ? 1 : -1;
+      if (bx * sgn < 0.065) bx = sgn * (0.065 + Math.abs(bx) * 0.25);
+    }
+
+    const rC = 0.13 + 0.12 * rng();
+    const cx = oNode.posConst[0] * 1.12 + rC * Math.sin(ph) * Math.cos(th);
+    const cy = oNode.posConst[1] * 1.12 + rC * Math.cos(ph);
+    const cz = oNode.posConst[2] * 1.12 + rC * Math.sin(ph) * Math.sin(th);
+
+    const lAng = (fi / Math.max(1, families.length)) * Math.PI * 10;
+    const lRad = 0.25 + 0.92 * Math.sqrt((fi + 1) / Math.max(1, families.length));
+
+    const nid = addNode({
+      level: 3,
+      label: fid,
+      sub: `${categories[ci].name} · ${oems[oi].name} · ${mCount} models`,
+      catIdx: ci, oemIdx: oi, famIdx: fi, modelIdx: -1,
+      color: rgb, hex: categories[ci].color,
+      baseSize: 3.6 + 2.4 * Math.min(1, Math.sqrt(mCount / 120)),
+      posBrain: [bx, by, bz],
+      posConst: [cx, cy, cz],
+      posLayer: [Math.cos(lAng) * lRad, -0.36, Math.sin(lAng) * lRad],
+    });
+    famNodeIds.push(nid);
+    edges.push([oemNodeIds[oi], nid, 3]);
+  });
+
+  // 4. Individual Model Neurons (all 13,630+ in full mode, or proportional neural cloud in public mode)
+  const firstModelNodeIdx = nodes.length;
+  if (isFullMode) {
+    for (let mi = 0; mi < rawModels.length; mi++) {
+      const rm = rawModels[mi];
+      const fi = rm[1];
+      const fam = families[fi];
+      const ci = fam[1], oi = fam[2];
+      const fNode = nodes[famNodeIds[fi]];
+      const cNode = nodes[catNodeIds[ci]];
+      const rgb = hexToRgb(categories[ci].color);
+      const rng = mulberry32(hashStr("mod:" + mi + ":" + rm[0]));
+      const th = rng() * Math.PI * 2;
+      const ph = Math.acos(2 * rng() - 1);
+      const spread = 0.045 + 0.145 * Math.cbrt(rng());
+
+      let bx = fNode.posBrain[0] + spread * Math.sin(ph) * Math.cos(th);
+      const by = fNode.posBrain[1] + spread * Math.cos(ph) * 0.85;
+      const bz = fNode.posBrain[2] + spread * Math.sin(ph) * Math.sin(th) * 1.1;
+      if (Math.abs(cNode.posBrain[0]) > 0.15) {
+        const sgn = cNode.posBrain[0] > 0 ? 1 : -1;
+        if (bx * sgn < 0.055) bx = sgn * (0.055 + Math.abs(bx) * 0.2);
+      }
+
+      const rC = 0.05 + 0.14 * Math.cbrt(rng());
+      const cx = fNode.posConst[0] + rC * Math.sin(ph) * Math.cos(th);
+      const cy = fNode.posConst[1] + rC * Math.cos(ph);
+      const cz = fNode.posConst[2] + rC * Math.sin(ph) * Math.sin(th);
+
+      const lx = fNode.posLayer[0] + (rng() - 0.5) * 0.14;
+      const ly = -0.74 - rng() * 0.14;
+      const lz = fNode.posLayer[2] + (rng() - 0.5) * 0.14;
+
+      addNode({
+        level: 4,
+        label: rm[0],
+        sub: rm[2],
+        catIdx: ci, oemIdx: oi, famIdx: fi, modelIdx: mi,
+        color: rgb, hex: categories[ci].color,
+        baseSize: 2.35,
+        posBrain: [bx, by, bz],
+        posConst: [cx, cy, cz],
+        posLayer: [lx, ly, lz],
+      });
+    }
+  } else {
+    // Public non-proprietary mode: proportional 3D neural density cloud (~3,200 ambient neurons representing 13,630 models)
+    const targetCloud = Math.min(3600, Math.max(1200, Math.round(summary.total_models * 0.25)));
+    for (let fi = 0; fi < families.length; fi++) {
+      const fam = families[fi];
+      const ci = fam[1], oi = fam[2], mCount = fam[3];
+      const fNode = nodes[famNodeIds[fi]];
+      const cNode = nodes[catNodeIds[ci]];
+      const rgb = hexToRgb(categories[ci].color);
+      const kCount = Math.max(2, Math.round(targetCloud * (mCount / Math.max(1, summary.total_models))));
+      for (let k = 0; k < kCount; k++) {
+        const rng = mulberry32(hashStr("pub:" + fi + ":" + k));
+        const th = rng() * Math.PI * 2;
+        const ph = Math.acos(2 * rng() - 1);
+        const spread = 0.045 + 0.14 * Math.cbrt(rng());
+        let bx = fNode.posBrain[0] + spread * Math.sin(ph) * Math.cos(th);
+        const by = fNode.posBrain[1] + spread * Math.cos(ph) * 0.85;
+        const bz = fNode.posBrain[2] + spread * Math.sin(ph) * Math.sin(th) * 1.1;
+        if (Math.abs(cNode.posBrain[0]) > 0.15) {
+          const sgn = cNode.posBrain[0] > 0 ? 1 : -1;
+          if (bx * sgn < 0.055) bx = sgn * (0.055 + Math.abs(bx) * 0.2);
+        }
+        const rC = 0.05 + 0.14 * Math.cbrt(rng());
+        addNode({
+          level: 4,
+          label: `${fam[0]} Neuron Cluster`,
+          sub: `${categories[ci].name} · ${oems[oi].name} (${mCount} calibrated models)`,
+          catIdx: ci, oemIdx: oi, famIdx: fi, modelIdx: -1,
+          color: rgb, hex: categories[ci].color,
+          baseSize: 2.2,
+          posBrain: [bx, by, bz],
+          posConst: [
+            fNode.posConst[0] + rC * Math.sin(ph) * Math.cos(th),
+            fNode.posConst[1] + rC * Math.cos(ph),
+            fNode.posConst[2] + rC * Math.sin(ph) * Math.sin(th),
+          ],
+          posLayer: [
+            fNode.posLayer[0] + (rng() - 0.5) * 0.14,
+            -0.74 - rng() * 0.14,
+            fNode.posLayer[2] + (rng() - 0.5) * 0.14,
+          ],
+        });
+      }
+    }
+  }
+
+  const N = nodes.length;
+  // Working interpolated positions + state buffers
+  const curPos = new Float32Array(N * 3);
+  const tgtPos = new Float32Array(N * 3);
+  const nodeColor = new Float32Array(N * 3);
+  const nodeSize = new Float32Array(N);
+  const nodeAlpha = new Float32Array(N);
+
+  for (let i = 0; i < N; i++) {
+    const p = nodes[i].posBrain;
+    curPos[i * 3] = tgtPos[i * 3] = p[0];
+    curPos[i * 3 + 1] = tgtPos[i * 3 + 1] = p[1];
+    curPos[i * 3 + 2] = tgtPos[i * 3 + 2] = p[2];
+    nodeColor[i * 3] = nodes[i].color[0];
+    nodeColor[i * 3 + 1] = nodes[i].color[1];
+    nodeColor[i * 3 + 2] = nodes[i].color[2];
+    nodeSize[i] = nodes[i].baseSize;
+    nodeAlpha[i] = nodes[i].level <= 3 ? 0.96 : 0.72;
+  }
+
+  // Cortical wireframe shell segments (static in Brain Cortex space)
+  const shellVerts = [];
+  for (const hemi of [-1, 1]) {
+    for (let lat = 2; lat <= 10; lat++) {
+      const u = (Math.PI * lat) / 12;
+      for (let lon = 0; lon < 28; lon++) {
+        const v0 = (Math.PI * 2 * lon) / 28;
+        const v1 = (Math.PI * 2 * (lon + 1)) / 28;
+        const a = brainShellPoint(hemi, u, v0);
+        const b = brainShellPoint(hemi, u, v1);
+        shellVerts.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+      }
+    }
+    for (let lon = 0; lon < 14; lon++) {
+      const v = (Math.PI * 2 * lon) / 14;
+      for (let lat = 1; lat < 15; lat++) {
+        const u0 = (Math.PI * lat) / 16;
+        const u1 = (Math.PI * (lat + 1)) / 16;
+        const a = brainShellPoint(hemi, u0, v);
+        const b = brainShellPoint(hemi, u1, v);
+        shellVerts.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+      }
+    }
+  }
+  const shellArray = new Float32Array(shellVerts);
+
+  // Action-potential pulses traveling along edges
+  const PULSE_COUNT = Math.min(260, Math.max(80, Math.floor(edges.length * 0.4)));
+  const pulses = [];
+  const pRng = mulberry32(424242);
+  for (let i = 0; i < PULSE_COUNT; i++) {
+    pulses.push({
+      edgeIdx: Math.floor(pRng() * edges.length),
+      t: pRng(),
+      speed: 0.22 + pRng() * 0.45,
+    });
+  }
+  const pulsePos = new Float32Array(PULSE_COUNT * 3);
+  const pulseCol = new Float32Array(PULSE_COUNT * 3);
+  const pulseSize = new Float32Array(PULSE_COUNT);
+  const pulseAlpha = new Float32Array(PULSE_COUNT);
+
+  // Filter / Selection state
+  const state = {
+    layout: "brain",
+    activeCat: -1,
+    activeOem: -1,
+    query: "",
+    showShell: true,
+    showEdges: true,
+    showPulses: true,
+    showModels: true,
+    showLabels: true,
+    autoSpin: true,
+    hoveredId: -1,
+    selectedId: -1,
+    matchedSet: null,
+  };
+
+  // Camera state
+  const cam = {
+    yaw: 0.55,
+    pitch: 0.28,
+    dist: 3.15,
+    panX: 0.0,
+    panY: 0.0,
+    velYaw: 0.0,
+    velPitch: 0.0,
+    flyTarget: null,
+  };
+
+  function setLayout(name) {
+    state.layout = name;
+    for (let i = 0; i < N; i++) {
+      const p = name === "brain" ? nodes[i].posBrain : (name === "constellation" ? nodes[i].posConst : nodes[i].posLayer);
+      tgtPos[i * 3] = p[0];
+      tgtPos[i * 3 + 1] = p[1];
+      tgtPos[i * 3 + 2] = p[2];
+    }
+  }
+
+  // UI Wiring
+  const catChips = document.getElementById("catChips");
+  categories.forEach((c, ci) => {
+    const el = document.createElement("button");
+    el.className = "chip";
+    el.dataset.cat = ci;
+    el.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.name.replace("Cooling Tower - ", "CT ")} <span style="opacity:0.65">${c.models.toLocaleString()}</span>`;
+    el.addEventListener("click", () => {
+      state.activeCat = (state.activeCat === ci) ? -1 : ci;
+      applyFilters();
+      if (state.activeCat >= 0) selectNode(catNodeIds[state.activeCat], true);
+    });
+    catChips.appendChild(el);
+  });
+
+  const oemSelect = document.getElementById("oemSelect");
+  oems.forEach((o, oi) => {
+    const opt = document.createElement("option");
+    opt.value = oi;
+    opt.textContent = `${o.name} (${o.models.toLocaleString()} models, ${o.manuals} manuals)`;
+    oemSelect.appendChild(opt);
+  });
+  oemSelect.addEventListener("change", () => {
+    state.activeOem = parseInt(oemSelect.value, 10);
+    applyFilters();
+    if (state.activeOem >= 0) selectNode(oemNodeIds[state.activeOem], true);
+  });
+
+  document.getElementById("btnClearCat").addEventListener("click", () => {
+    state.activeCat = -1;
+    state.activeOem = -1;
+    oemSelect.value = "-1";
+    document.getElementById("searchInput").value = "";
+    state.query = "";
+    applyFilters();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    state.query = e.target.value.trim().toLowerCase();
+    applyFilters();
+  });
+
+  document.querySelectorAll("#layoutSeg .btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#layoutSeg .btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      setLayout(b.dataset.layout);
+    });
+  });
+
+  const btnSpin = document.getElementById("btnSpin");
+  btnSpin.addEventListener("click", () => {
+    state.autoSpin = !state.autoSpin;
+    btnSpin.classList.toggle("active", state.autoSpin);
+  });
+
+  function resetCamera() {
+    cam.yaw = 0.55; cam.pitch = 0.28; cam.dist = 3.15;
+    cam.panX = 0; cam.panY = 0; cam.velYaw = 0; cam.velPitch = 0; cam.flyTarget = null;
+  }
+  document.getElementById("btnReset").addEventListener("click", resetCamera);
+  window.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+    if (e.key === "r" || e.key === "R") resetCamera();
+  });
+
+  const sidebar = document.getElementById("sidebar");
+  if (window.innerWidth < 720) sidebar.classList.add("collapsed");
+  document.getElementById("btnSidebar").addEventListener("click", () => sidebar.classList.toggle("collapsed"));
+
+  document.getElementById("chkShell").addEventListener("change", (e) => state.showShell = e.target.checked);
+  document.getElementById("chkEdges").addEventListener("change", (e) => state.showEdges = e.target.checked);
+  document.getElementById("chkPulses").addEventListener("change", (e) => state.showPulses = e.target.checked);
+  document.getElementById("chkModels").addEventListener("change", (e) => { state.showModels = e.target.checked; applyFilters(); });
+  document.getElementById("chkLabels").addEventListener("change", (e) => state.showLabels = e.target.checked);
+
+  document.getElementById("insClose").addEventListener("click", () => {
+    state.selectedId = -1;
+    document.getElementById("inspector").classList.remove("visible");
+    applyFilters();
+  });
+
+  function applyFilters() {
+    document.querySelectorAll("#catChips .chip").forEach((el) => {
+      el.classList.toggle("active", parseInt(el.dataset.cat, 10) === state.activeCat);
+    });
+
+    const hasQ = state.query.length > 0;
+    const hasFilter = hasQ || state.activeCat >= 0 || state.activeOem >= 0;
+    const matched = [];
+
+    for (let i = 0; i < N; i++) {
+      const nd = nodes[i];
+      if (nd.level === 4 && !state.showModels) {
+        nodeAlpha[i] = 0.0;
+        nodeSize[i] = 0.0;
+        continue;
+      }
+      let ok = true;
+      if (nd.level > 0) {
+        if (state.activeCat >= 0) {
+          if (nd.level === 2) {
+            ok = oems[nd.oemIdx].cats.includes(state.activeCat);
+          } else {
+            ok = (nd.catIdx === state.activeCat);
+          }
+        }
+        if (ok && state.activeOem >= 0) {
+          if (nd.level === 1) {
+            ok = oems[state.activeOem].cats.includes(nd.catIdx);
+          } else {
+            ok = (nd.oemIdx === state.activeOem);
+          }
+        }
+        if (ok && hasQ) {
+          const hay = (nd.label + " " + nd.sub).toLowerCase();
+          ok = hay.includes(state.query);
+        }
+      }
+
+      const isSel = (i === state.selectedId);
+      if (!hasFilter) {
+        nodeColor[i * 3] = nd.color[0];
+        nodeColor[i * 3 + 1] = nd.color[1];
+        nodeColor[i * 3 + 2] = nd.color[2];
+        nodeAlpha[i] = nd.level <= 2 ? 0.96 : (nd.level === 3 ? 0.88 : 0.62);
+        nodeSize[i] = isSel ? nd.baseSize * 1.7 : nd.baseSize;
+      } else if (ok && nd.level > 0) {
+        if (hasQ) {
+          // Bright luminous highlight for search hits
+          nodeColor[i * 3] = Math.min(1, nd.color[0] * 0.55 + 0.45);
+          nodeColor[i * 3 + 1] = Math.min(1, nd.color[1] * 0.55 + 0.45);
+          nodeColor[i * 3 + 2] = Math.min(1, nd.color[2] * 0.55 + 0.45);
+        } else {
+          nodeColor[i * 3] = nd.color[0];
+          nodeColor[i * 3 + 1] = nd.color[1];
+          nodeColor[i * 3 + 2] = nd.color[2];
+        }
+        nodeAlpha[i] = nd.level <= 3 ? 1.0 : 0.92;
+        nodeSize[i] = isSel ? nd.baseSize * 1.9 : (hasQ ? nd.baseSize * 1.45 : nd.baseSize * 1.15);
+        matched.push(i);
+      } else if (nd.level === 0) {
+        nodeAlpha[i] = 0.7;
+        nodeSize[i] = nd.baseSize * 0.9;
+      } else {
+        nodeColor[i * 3] = nd.color[0] * 0.35;
+        nodeColor[i * 3 + 1] = nd.color[1] * 0.35;
+        nodeColor[i * 3 + 2] = nd.color[2] * 0.35;
+        nodeAlpha[i] = 0.08;
+        nodeSize[i] = nd.baseSize * 0.72;
+      }
+    }
+
+    // Update results list (top 80 entries)
+    const resultsList = document.getElementById("resultsList");
+    const matchCount = document.getElementById("matchCount");
+    const listIds = hasFilter ? matched : [...catNodeIds, ...oemNodeIds.slice(0, 20), ...famNodeIds.slice(0, 30)];
+    matchCount.textContent = hasFilter
+      ? `${matched.length.toLocaleString()} matches`
+      : `${summary.total_models.toLocaleString()} models`;
+
+    const levelNames = ["Core", "Category", "OEM", "Manual", "Model"];
+    const frag = document.createDocumentFragment();
+    const cap = Math.min(80, listIds.length);
+    for (let k = 0; k < cap; k++) {
+      const id = listIds[k];
+      const nd = nodes[id];
+      const div = document.createElement("div");
+      div.className = "res-item";
+      div.innerHTML =
+        `<div class="res-title"><span class="dot" style="background:${nd.hex}"></span><span>${escapeHtml(nd.label)}</span><span class="badge-lvl">${levelNames[nd.level]}</span></div>` +
+        `<div class="res-sub">${escapeHtml(nd.sub)}</div>`;
+      div.addEventListener("click", () => selectNode(id, true));
+      frag.appendChild(div);
+    }
+    if (listIds.length > cap) {
+      const more = document.createElement("div");
+      more.style.cssText = "padding:8px;text-align:center;font-size:11px;color:#64748b;";
+      more.textContent = `Showing first ${cap} of ${listIds.length.toLocaleString()} matching nodes — refine search to narrow.`;
+      frag.appendChild(more);
+    }
+    resultsList.innerHTML = "";
+    resultsList.appendChild(frag);
+    uploadStaticBuffers();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function flyToNode(id) {
+    const x = tgtPos[id * 3], y = tgtPos[id * 3 + 1], z = tgtPos[id * 3 + 2];
+    const targetYaw = Math.atan2(x, z);
+    const rXZ = Math.hypot(x, z);
+    const targetPitch = Math.max(-1.1, Math.min(1.1, Math.atan2(y, Math.max(0.35, rXZ))));
+    const nd = nodes[id];
+    const targetDist = nd.level === 0 ? 3.1 : (nd.level === 1 ? 2.2 : (nd.level === 2 ? 1.85 : 1.55));
+    cam.flyTarget = { yaw: targetYaw, pitch: targetPitch, dist: targetDist, panX: 0, panY: 0 };
+    state.autoSpin = false;
+    btnSpin.classList.remove("active");
+  }
+
+  function selectNode(id, doFly) {
+    state.selectedId = id;
+    const nd = nodes[id];
+    const ins = document.getElementById("inspector");
+    const insType = document.getElementById("insType");
+    const insTitle = document.getElementById("insTitle");
+    const insBody = document.getElementById("insBody");
+
+    const lvlLabels = ["Core System", "Cortical Category Lobe", "Global OEM Hub", "Engineering Manual Family", "Calibrated Equipment Model"];
+    insType.textContent = lvlLabels[nd.level];
+    insType.style.color = nd.hex;
+    insTitle.textContent = nd.label;
+
+    let htmlStr = "";
+    if (nd.level === 0) {
+      htmlStr =
+        `<div class="ins-grid">` +
+        `<div class="stat-box"><div class="stat-k">Total Models</div><div class="stat-v">${summary.total_models.toLocaleString()}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Verified Manuals</div><div class="stat-v">${summary.total_manuals}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Global OEMs</div><div class="stat-v">${summary.total_oems}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Min Curve R²</div><div class="stat-v" style="color:#4ade80">${summary.min_r2.toFixed(4)}</div></div>` +
+        `</div><div class="ins-field">Updated UTC: <code>${escapeHtml(BRAIN_DATA.timestamp_utc)}</code></div>`;
+    } else if (nd.level === 1) {
+      const c = categories[nd.catIdx];
+      htmlStr =
+        `<div class="ins-grid">` +
+        `<div class="stat-box"><div class="stat-k">Calibrated Models</div><div class="stat-v">${c.models.toLocaleString()}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Verified Manuals</div><div class="stat-v">${c.manuals}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Manufacturers</div><div class="stat-v">${c.oems} OEMs</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Min / Mean R²</div><div class="stat-v" style="color:#4ade80">${c.min_r2.toFixed(4)} / ${c.mean_r2.toFixed(4)}</div></div>` +
+        `</div><div class="ins-field">Cortical Region: <b>${escapeHtml(c.lobe)}</b><br/>Max Normalized RMSE: <b>${c.max_rmse.toFixed(4)}</b></div>`;
+    } else if (nd.level === 2) {
+      const o = oems[nd.oemIdx];
+      const cList = o.cats.map((ci) => categories[ci].name).join(", ");
+      const childFams = [];
+      for (let fi = 0; fi < families.length; fi++) if (families[fi][2] === nd.oemIdx) childFams.push(fi);
+      htmlStr =
+        `<div class="ins-grid">` +
+        `<div class="stat-box"><div class="stat-k">Models</div><div class="stat-v">${o.models.toLocaleString()}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Manuals</div><div class="stat-v">${o.manuals}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Categories</div><div class="stat-v">${o.cats.length}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Min R²</div><div class="stat-v" style="color:#4ade80">${o.min_r2.toFixed(4)}</div></div>` +
+        `</div><div class="ins-field">Covered Categories: <b>${escapeHtml(cList)}</b></div>` +
+        `<div class="child-list" id="childList"></div>`;
+      insBody.innerHTML = htmlStr;
+      const cl = document.getElementById("childList");
+      childFams.slice(0, 40).forEach((fi) => {
+        const d = document.createElement("div");
+        d.className = "res-item";
+        d.innerHTML = `<div class="res-title">${escapeHtml(families[fi][0])}</div><div class="res-sub">${categories[families[fi][1]].name} · ${families[fi][3]} models</div>`;
+        d.addEventListener("click", () => selectNode(famNodeIds[fi], true));
+        cl.appendChild(d);
+      });
+      ins.classList.add("visible");
+      if (doFly) flyToNode(id);
+      applyFilters();
+      return;
+    } else if (nd.level === 3) {
+      const f = families[nd.famIdx];
+      const cat = categories[f[1]], oem = oems[f[2]];
+      htmlStr =
+        `<div class="ins-grid">` +
+        `<div class="stat-box"><div class="stat-k">Category</div><div class="stat-v" style="font-size:12px">${escapeHtml(cat.name)}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">OEM</div><div class="stat-v" style="font-size:12px">${escapeHtml(oem.name)}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Deduced Models</div><div class="stat-v">${f[3]}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Min R² / RMSE</div><div class="stat-v" style="color:#4ade80">${(f[4]/10000).toFixed(4)} / ${(f[5]/10000).toFixed(4)}</div></div>` +
+        `</div>` +
+        (f[6] ? `<a class="ins-link" href="${escapeHtml(f[6])}" target="_blank" rel="noopener">Open Manufacturer PDF Manual ↗</a>` : `<div class="ins-field" style="color:#94a3b8;">Public summary mode: individual proprietary curves remain in the private Glacian repository.</div>`) +
+        (isFullMode ? `<div class="child-list" id="childList"></div>` : "");
+      insBody.innerHTML = htmlStr;
+      if (isFullMode) {
+        const cl = document.getElementById("childList");
+        let added = 0;
+        for (let mi = 0; mi < rawModels.length && added < 60; mi++) {
+          if (rawModels[mi][1] === nd.famIdx) {
+            const nid = firstModelNodeIdx + mi;
+            const d = document.createElement("div");
+            d.className = "res-item";
+            d.innerHTML = `<div class="res-title">${escapeHtml(rawModels[mi][0])}</div><div class="res-sub">${escapeHtml(rawModels[mi][2])}</div>`;
+            d.addEventListener("click", () => selectNode(nid, true));
+            cl.appendChild(d);
+            added++;
+          }
+        }
+      }
+      ins.classList.add("visible");
+      if (doFly) flyToNode(id);
+      applyFilters();
+      return;
+    } else if (nd.level === 4 && nd.modelIdx >= 0) {
+      const rm = rawModels[nd.modelIdx];
+      const f = families[rm[1]];
+      const cat = categories[f[1]], oem = oems[f[2]];
+      const moCat = cat.name === "Cooling Tower - Wet" ? "CoolingTower.Wet"
+        : (cat.name === "Cooling Tower - Dry" ? "CoolingTower.Dry"
+        : (cat.name === "DX Unit" ? "DXUnit" : cat.name));
+      const moRec = `Glacian.DataCurves.${moCat}.${oem.id}.${rm[0]}`;
+      htmlStr =
+        `<div class="ins-grid">` +
+        `<div class="stat-box"><div class="stat-k">Min Curve R²</div><div class="stat-v" style="color:#4ade80">${(rm[3]/10000).toFixed(4)}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Max Norm RMSE</div><div class="stat-v">${(rm[4]/10000).toFixed(4)}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">Manufacturer</div><div class="stat-v" style="font-size:12px">${escapeHtml(oem.name)}</div></div>` +
+        `<div class="stat-box"><div class="stat-k">PDF Pages</div><div class="stat-v" style="font-size:12px">${escapeHtml(rm[5] || "1")}</div></div>` +
+        `</div>` +
+        `<div class="ins-field"><b>Sizing Basis:</b><br/>${escapeHtml(rm[2])}</div>` +
+        `<div class="ins-field"><b>Manual Family:</b> ${escapeHtml(f[0])}</div>` +
+        `<div class="ins-field"><b>Modelica Record:</b><code>${escapeHtml(moRec)}</code></div>` +
+        (f[6] ? `<a class="ins-link" href="${escapeHtml(f[6])}" target="_blank" rel="noopener">Open Source Manual PDF ↗</a>` : "");
+    } else {
+      const f = families[nd.famIdx];
+      htmlStr = `<div class="ins-field">${escapeHtml(nd.sub)}<br/>Manual Family: <b>${escapeHtml(f[0])}</b></div>`;
+    }
+
+    insBody.innerHTML = htmlStr;
+    ins.classList.add("visible");
+    if (doFly) flyToNode(id);
+    applyFilters();
+  }
+
+  // Matrix math (column-major Float32Array for WebGL)
+  function perspective(fovy, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovy / 2), nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0,
+    ]);
+  }
+  function mulMat4(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        out[c * 4 + r] =
+          a[0 * 4 + r] * b[c * 4 + 0] +
+          a[1 * 4 + r] * b[c * 4 + 1] +
+          a[2 * 4 + r] * b[c * 4 + 2] +
+          a[3 * 4 + r] * b[c * 4 + 3];
+      }
+    }
+    return out;
+  }
+  function buildMVP(aspect) {
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    // Rotate world by -yaw (Y) and -pitch (X), then translate by (panX, panY, -dist)
+    const rotY = new Float32Array([cy, 0, sy, 0, 0, 1, 0, 0, -sy, 0, cy, 0, 0, 0, 0, 1]);
+    const rotX = new Float32Array([1, 0, 0, 0, 0, cp, -sp, 0, 0, sp, cp, 0, 0, 0, 0, 1]);
+    const tr = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, cam.panX, cam.panY, -cam.dist, 1]);
+    const mv = mulMat4(tr, mulMat4(rotX, rotY));
+    const p = perspective(Math.PI / 4, aspect, 0.05, 40.0);
+    return mulMat4(p, mv);
+  }
+  function projectPoint(mvp, x, y, z, w, h) {
+    const cx = mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12];
+    const cy = mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13];
+    const cz = mvp[2] * x + mvp[6] * y + mvp[10] * z + mvp[14];
+    const cw = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
+    if (cw <= 0.05) return null;
+    const ndcX = cx / cw, ndcY = cy / cw, ndcZ = cz / cw;
+    return [(ndcX * 0.5 + 0.5) * w, (1.0 - (ndcY * 0.5 + 0.5)) * h, ndcZ, cw];
+  }
+
+  // WebGL Setup
+  const gl = glCanvas.getContext("webgl", { antialias: true, alpha: true, powerPreference: "high-performance" });
+  let pointProg = null, lineProg = null;
+  let posBuf, colBuf, sizeBuf, alphaBuf, shellBuf, edgePosBuf, edgeColBuf;
+  let pPosBuf, pColBuf, pSizeBuf, pAlphaBuf;
+  const edgePosArr = new Float32Array(edges.length * 6);
+  const edgeColArr = new Float32Array(edges.length * 8);
+
+  function compileShader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    return sh;
+  }
+  function createProgram(vs, fs) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    return p;
+  }
+
+  if (gl) {
+    pointProg = createProgram(
+      `attribute vec3 aPos; attribute vec3 aCol; attribute float aSize; attribute float aAlpha;
+       uniform mat4 uMVP; uniform float uDpr;
+       varying vec3 vCol; varying float vAlpha;
+       void main() {
+         vec4 p = uMVP * vec4(aPos, 1.0);
+         gl_Position = p;
+         float sz = aSize * uDpr * (2.6 / max(0.6, p.w));
+         gl_PointSize = clamp(sz, 1.0, 44.0);
+         vCol = aCol; vAlpha = aAlpha;
+       }`,
+      `precision mediump float;
+       varying vec3 vCol; varying float vAlpha;
+       void main() {
+         if (vAlpha <= 0.01) discard;
+         vec2 c = gl_PointCoord - vec2(0.5);
+         float r = length(c);
+         if (r > 0.5) discard;
+         float core = smoothstep(0.5, 0.08, r);
+         float glow = exp(-r * r * 14.0);
+         vec3 col = mix(vCol, vec3(1.0), glow * 0.52);
+         gl_FragColor = vec4(col, (core * 0.55 + glow * 0.75) * vAlpha);
+       }`
+    );
+    lineProg = createProgram(
+      `attribute vec3 aPos; attribute vec4 aCol;
+       uniform mat4 uMVP;
+       varying vec4 vCol;
+       void main() { gl_Position = uMVP * vec4(aPos, 1.0); vCol = aCol; }`,
+      `precision mediump float;
+       varying vec4 vCol;
+       void main() { gl_FragColor = vCol; }`
+    );
+
+    posBuf = gl.createBuffer();
+    colBuf = gl.createBuffer();
+    sizeBuf = gl.createBuffer();
+    alphaBuf = gl.createBuffer();
+    shellBuf = gl.createBuffer();
+    edgePosBuf = gl.createBuffer();
+    edgeColBuf = gl.createBuffer();
+    pPosBuf = gl.createBuffer();
+    pColBuf = gl.createBuffer();
+    pSizeBuf = gl.createBuffer();
+    pAlphaBuf = gl.createBuffer();
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, shellBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, shellArray, gl.STATIC_DRAW);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.disable(gl.DEPTH_TEST);
+  }
+
+  function uploadStaticBuffers() {
+    if (!gl) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, nodeColor, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, nodeSize, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, alphaBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, nodeAlpha, gl.DYNAMIC_DRAW);
+  }
+
+  // Resize handler
+  let viewW = 1, viewH = 1, dpr = 1;
+  function onResize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    glCanvas.width = Math.round(viewW * dpr);
+    glCanvas.height = Math.round(viewH * dpr);
+    hudCanvas.width = Math.round(viewW * dpr);
+    hudCanvas.height = Math.round(viewH * dpr);
+    if (gl) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+  }
+  window.addEventListener("resize", onResize);
+  onResize();
+
+  // Mouse & Touch Orbit / Pan / Pick
+  let dragging = false, dragBtn = 0, lastX = 0, lastY = 0, downX = 0, downY = 0;
+  let lastMVP = buildMVP(viewW / Math.max(1, viewH));
+
+  glCanvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  glCanvas.addEventListener("pointerdown", (e) => {
+    dragging = true; dragBtn = e.button;
+    lastX = downX = e.clientX; lastY = downY = e.clientY;
+    cam.flyTarget = null;
+    glCanvas.setPointerCapture(e.pointerId);
+  });
+  glCanvas.addEventListener("pointermove", (e) => {
+    if (dragging) {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      if (dragBtn === 2 || e.shiftKey) {
+        cam.panX += dx * 0.0022 * cam.dist;
+        cam.panY -= dy * 0.0022 * cam.dist;
+      } else {
+        cam.yaw += dx * 0.006;
+        cam.pitch = Math.max(-1.45, Math.min(1.45, cam.pitch + dy * 0.006));
+        cam.velYaw = dx * 0.0015;
+        cam.velPitch = dy * 0.0015;
+      }
+      return;
+    }
+    state.hoveredId = pickNode(e.clientX, e.clientY);
+    glCanvas.style.cursor = state.hoveredId >= 0 ? "pointer" : "grab";
+  });
+  glCanvas.addEventListener("pointerup", (e) => {
+    dragging = false;
+    const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+    if (moved < 5) {
+      const hit = pickNode(e.clientX, e.clientY);
+      if (hit >= 0) selectNode(hit, false);
+    }
+  });
+  glCanvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    cam.flyTarget = null;
+    cam.dist = Math.max(0.75, Math.min(7.5, cam.dist * (1 + e.deltaY * 0.0011)));
+  }, { passive: false });
+
+  function pickNode(mx, my) {
+    let bestId = -1, bestScore = 1e9;
+    // Prioritize higher hierarchy nodes slightly when very close
+    const limit = state.showModels ? N : firstModelNodeIdx;
+    for (let i = 0; i < limit; i++) {
+      if (nodeAlpha[i] < 0.12) continue;
+      const p = projectPoint(lastMVP, curPos[i * 3], curPos[i * 3 + 1], curPos[i * 3 + 2], viewW, viewH);
+      if (!p) continue;
+      const d = Math.hypot(p[0] - mx, p[1] - my);
+      const hitR = nodes[i].level <= 1 ? 18 : (nodes[i].level === 2 ? 13 : (nodes[i].level === 3 ? 9 : 6));
+      if (d <= hitR) {
+        const score = d + nodes[i].level * 1.4 + p[2] * 2.0;
+        if (score < bestScore) { bestScore = score; bestId = i; }
+      }
+    }
+    return bestId;
+  }
+
+  // Initial filter population
+  applyFilters();
+
+  // Main Animation Loop
+  let lastTs = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+
+    // Smooth camera fly or momentum / auto-spin
+    if (cam.flyTarget) {
+      const k = 1 - Math.exp(-5.5 * dt);
+      let dyaw = cam.flyTarget.yaw - cam.yaw;
+      while (dyaw > Math.PI) dyaw -= Math.PI * 2;
+      while (dyaw < -Math.PI) dyaw += Math.PI * 2;
+      cam.yaw += dyaw * k;
+      cam.pitch += (cam.flyTarget.pitch - cam.pitch) * k;
+      cam.dist += (cam.flyTarget.dist - cam.dist) * k;
+      cam.panX += (cam.flyTarget.panX - cam.panX) * k;
+      cam.panY += (cam.flyTarget.panY - cam.panY) * k;
+      if (Math.abs(dyaw) < 0.005 && Math.abs(cam.flyTarget.dist - cam.dist) < 0.01) cam.flyTarget = null;
+    } else if (!dragging) {
+      if (state.autoSpin) cam.yaw += dt * 0.18;
+      cam.yaw += cam.velYaw;
+      cam.pitch = Math.max(-1.45, Math.min(1.45, cam.pitch + cam.velPitch));
+      cam.velYaw *= 0.92;
+      cam.velPitch *= 0.92;
+    }
+
+    // Smooth morph positions
+    const mk = 1 - Math.exp(-6.5 * dt);
+    for (let i = 0; i < N * 3; i++) {
+      curPos[i] += (tgtPos[i] - curPos[i]) * mk;
+    }
+
+    // Update edges & neural pulses
+    for (let ei = 0; ei < edges.length; ei++) {
+      const [s, d, kind] = edges[ei];
+      edgePosArr[ei * 6]     = curPos[s * 3];
+      edgePosArr[ei * 6 + 1] = curPos[s * 3 + 1];
+      edgePosArr[ei * 6 + 2] = curPos[s * 3 + 2];
+      edgePosArr[ei * 6 + 3] = curPos[d * 3];
+      edgePosArr[ei * 6 + 4] = curPos[d * 3 + 1];
+      edgePosArr[ei * 6 + 5] = curPos[d * 3 + 2];
+
+      const dim = Math.min(nodeAlpha[s], nodeAlpha[d]);
+      const baseA = kind === 0 ? 0.42 : (kind === 1 ? 0.24 : (kind === 2 ? 0.14 : 0.10));
+      const a = baseA * Math.max(0.08, dim);
+      const cr = nodes[d].color[0], cg = nodes[d].color[1], cb = nodes[d].color[2];
+      edgeColArr[ei * 8] = cr; edgeColArr[ei * 8 + 1] = cg; edgeColArr[ei * 8 + 2] = cb; edgeColArr[ei * 8 + 3] = a;
+      edgeColArr[ei * 8 + 4] = cr; edgeColArr[ei * 8 + 5] = cg; edgeColArr[ei * 8 + 6] = cb; edgeColArr[ei * 8 + 7] = a;
+    }
+
+    for (let pi = 0; pi < PULSE_COUNT; pi++) {
+      const pu = pulses[pi];
+      pu.t += pu.speed * dt;
+      if (pu.t >= 1.0) {
+        pu.t -= 1.0;
+        pu.edgeIdx = (pu.edgeIdx + 17) % edges.length;
+      }
+      const [s, d] = edges[pu.edgeIdx];
+      const t = pu.t;
+      pulsePos[pi * 3]     = curPos[s * 3]     + (curPos[d * 3]     - curPos[s * 3])     * t;
+      pulsePos[pi * 3 + 1] = curPos[s * 3 + 1] + (curPos[d * 3 + 1] - curPos[s * 3 + 1]) * t;
+      pulsePos[pi * 3 + 2] = curPos[s * 3 + 2] + (curPos[d * 3 + 2] - curPos[s * 3 + 2]) * t;
+      pulseCol[pi * 3] = 0.82; pulseCol[pi * 3 + 1] = 0.96; pulseCol[pi * 3 + 2] = 1.0;
+      pulseSize[pi] = 5.2;
+      pulseAlpha[pi] = Math.sin(t * Math.PI) * Math.min(nodeAlpha[s], nodeAlpha[d]) * 0.9;
+    }
+
+    lastMVP = buildMVP(viewW / Math.max(1, viewH));
+
+    if (gl) {
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      // 1. Cortical Shell Wireframe (Brain Cortex mode)
+      if (state.showShell && state.layout === "brain") {
+        gl.useProgram(lineProg);
+        gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "uMVP"), false, lastMVP);
+        const aPos = gl.getAttribLocation(lineProg, "aPos");
+        const aCol = gl.getAttribLocation(lineProg, "aCol");
+        gl.bindBuffer(gl.ARRAY_BUFFER, shellBuf);
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.disableVertexAttribArray(aCol);
+        gl.vertexAttrib4f(aCol, 0.28, 0.68, 0.98, 0.11);
+        gl.drawArrays(gl.LINES, 0, shellArray.length / 3);
+      }
+
+      // 2. Synaptic Edges
+      if (state.showEdges) {
+        gl.useProgram(lineProg);
+        gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "uMVP"), false, lastMVP);
+        const aPos = gl.getAttribLocation(lineProg, "aPos");
+        const aCol = gl.getAttribLocation(lineProg, "aCol");
+        gl.bindBuffer(gl.ARRAY_BUFFER, edgePosBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, edgePosArr, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, edgeColBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, edgeColArr, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aCol);
+        gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.LINES, 0, edges.length * 2);
+      }
+
+      // 3. Neurons (all 14,000+ nodes in 1 GPU draw call)
+      gl.useProgram(pointProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(pointProg, "uMVP"), false, lastMVP);
+      gl.uniform1f(gl.getUniformLocation(pointProg, "uDpr"), dpr);
+
+      const aPos = gl.getAttribLocation(pointProg, "aPos");
+      const aCol = gl.getAttribLocation(pointProg, "aCol");
+      const aSize = gl.getAttribLocation(pointProg, "aSize");
+      const aAlpha = gl.getAttribLocation(pointProg, "aAlpha");
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, curPos, gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
+      gl.enableVertexAttribArray(aCol);
+      gl.vertexAttribPointer(aCol, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);
+      gl.enableVertexAttribArray(aSize);
+      gl.vertexAttribPointer(aSize, 1, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, alphaBuf);
+      gl.enableVertexAttribArray(aAlpha);
+      gl.vertexAttribPointer(aAlpha, 1, gl.FLOAT, false, 0, 0);
+
+      gl.drawArrays(gl.POINTS, 0, N);
+
+      // 4. Neural Action Pulses
+      if (state.showPulses && state.showEdges) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, pPosBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, pulsePos, gl.DYNAMIC_DRAW);
+        gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, pColBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, pulseCol, gl.DYNAMIC_DRAW);
+        gl.vertexAttribPointer(aCol, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, pSizeBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, pulseSize, gl.DYNAMIC_DRAW);
+        gl.vertexAttribPointer(aSize, 1, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, pAlphaBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, pulseAlpha, gl.DYNAMIC_DRAW);
+        gl.vertexAttribPointer(aAlpha, 1, gl.FLOAT, false, 0, 0);
+
+        gl.drawArrays(gl.POINTS, 0, PULSE_COUNT);
+      }
+    } else {
+      // Software Canvas2D 3D fallback if WebGL is unavailable
+      const ctx2 = glCanvas.getContext("2d");
+      if (ctx2) {
+        ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx2.clearRect(0, 0, viewW, viewH);
+        if (state.showEdges) {
+          ctx2.lineWidth = 0.8;
+          for (let ei = 0; ei < edges.length; ei++) {
+            const a = edgeColArr[ei * 8 + 3];
+            if (a < 0.04) continue;
+            const p0 = projectPoint(lastMVP, edgePosArr[ei * 6], edgePosArr[ei * 6 + 1], edgePosArr[ei * 6 + 2], viewW, viewH);
+            const p1 = projectPoint(lastMVP, edgePosArr[ei * 6 + 3], edgePosArr[ei * 6 + 4], edgePosArr[ei * 6 + 5], viewW, viewH);
+            if (!p0 || !p1) continue;
+            ctx2.strokeStyle = `rgba(${Math.round(edgeColArr[ei*8]*255)},${Math.round(edgeColArr[ei*8+1]*255)},${Math.round(edgeColArr[ei*8+2]*255)},${a.toFixed(2)})`;
+            ctx2.beginPath(); ctx2.moveTo(p0[0], p0[1]); ctx2.lineTo(p1[0], p1[1]); ctx2.stroke();
+          }
+        }
+        const limit = state.showModels ? N : firstModelNodeIdx;
+        const step = limit > 3500 ? Math.ceil(limit / 3500) : 1;
+        for (let i = 0; i < limit; i += (i < firstModelNodeIdx ? 1 : step)) {
+          if (nodeAlpha[i] < 0.05) continue;
+          const p = projectPoint(lastMVP, curPos[i * 3], curPos[i * 3 + 1], curPos[i * 3 + 2], viewW, viewH);
+          if (!p) continue;
+          const r = Math.max(1.2, Math.min(12, nodeSize[i] * (1.2 / Math.max(0.6, p[3]))));
+          ctx2.fillStyle = `rgba(${Math.round(nodeColor[i*3]*255)},${Math.round(nodeColor[i*3+1]*255)},${Math.round(nodeColor[i*3+2]*255)},${nodeAlpha[i].toFixed(2)})`;
+          ctx2.beginPath(); ctx2.arc(p[0], p[1], r, 0, Math.PI * 2); ctx2.fill();
+        }
+      }
+    }
+
+    // 5. Crisp Canvas2D Labels & Hover/Selection Reticle
+    hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    hudCtx.clearRect(0, 0, viewW, viewH);
+
+    if (state.showLabels) {
+      hudCtx.font = "600 11.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      hudCtx.textAlign = "center";
+      for (let i = 0; i < catNodeIds.length; i++) {
+        const nid = catNodeIds[i];
+        if (nodeAlpha[nid] < 0.25) continue;
+        const p = projectPoint(lastMVP, curPos[nid * 3], curPos[nid * 3 + 1], curPos[nid * 3 + 2], viewW, viewH);
+        if (!p || p[2] > 1.0) continue;
+        const c = categories[i];
+        const txt = `${c.name.replace("Cooling Tower - ", "CT ")} (${c.models.toLocaleString()})`;
+        const tw = hudCtx.measureText(txt).width + 14;
+        const px = p[0], py = p[1] - 18;
+        hudCtx.fillStyle = "rgba(6, 11, 22, 0.78)";
+        hudCtx.strokeStyle = c.color;
+        hudCtx.lineWidth = 1;
+        hudCtx.beginPath();
+        hudCtx.roundRect(px - tw / 2, py - 11, tw, 20, 6);
+        hudCtx.fill();
+        hudCtx.stroke();
+        hudCtx.fillStyle = "#f1f5f9";
+        hudCtx.fillText(txt, px, py + 3);
+      }
+    }
+
+    // Draw hover / selection ring + callout
+    for (const tid of [state.selectedId, state.hoveredId]) {
+      if (tid < 0) continue;
+      const nd = nodes[tid];
+      const p = projectPoint(lastMVP, curPos[tid * 3], curPos[tid * 3 + 1], curPos[tid * 3 + 2], viewW, viewH);
+      if (!p) continue;
+      const isSel = (tid === state.selectedId);
+      hudCtx.strokeStyle = isSel ? "#facc15" : "#ffffff";
+      hudCtx.lineWidth = isSel ? 2 : 1.3;
+      hudCtx.beginPath();
+      hudCtx.arc(p[0], p[1], isSel ? 12 : 9, 0, Math.PI * 2);
+      hudCtx.stroke();
+
+      if (nd.level >= 2 || tid === state.hoveredId) {
+        hudCtx.font = "600 12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        hudCtx.textAlign = "left";
+        const label = nd.label;
+        const tw = hudCtx.measureText(label).width + 16;
+        const bx = Math.min(viewW - tw - 12, p[0] + 15);
+        const by = Math.max(70, p[1] - 12);
+        hudCtx.fillStyle = "rgba(8, 14, 28, 0.92)";
+        hudCtx.strokeStyle = nd.hex;
+        hudCtx.lineWidth = 1.2;
+        hudCtx.beginPath();
+        hudCtx.roundRect(bx, by - 12, tw, 24, 7);
+        hudCtx.fill();
+        hudCtx.stroke();
+        hudCtx.fillStyle = "#ffffff";
+        hudCtx.fillText(label, bx + 8, by + 4);
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
