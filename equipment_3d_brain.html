@@ -584,7 +584,7 @@ const BRAIN_DATA = {"mode":"public","timestamp_utc":"2026-12-15T15:09:57.362904+
     activeCat: -1,
     activeOem: -1,
     query: "",
-    showShell: true,
+    showShell: isFullMode,
     showEdges: true,
     showPulses: true,
     showModels: true,
@@ -684,10 +684,17 @@ const BRAIN_DATA = {"mode":"public","timestamp_utc":"2026-12-15T15:09:57.362904+
   });
 
   const sidebar = document.getElementById("sidebar");
-  if (window.innerWidth < 720) sidebar.classList.add("collapsed");
-  document.getElementById("btnSidebar").addEventListener("click", () => sidebar.classList.toggle("collapsed"));
+  const btnSidebar = document.getElementById("btnSidebar");
+  if (!isFullMode || window.innerWidth < 720) sidebar.classList.add("collapsed");
+  btnSidebar.classList.toggle("active", !sidebar.classList.contains("collapsed"));
+  btnSidebar.addEventListener("click", () => {
+    sidebar.classList.toggle("collapsed");
+    btnSidebar.classList.toggle("active", !sidebar.classList.contains("collapsed"));
+  });
 
-  document.getElementById("chkShell").addEventListener("change", (e) => state.showShell = e.target.checked);
+  const chkShell = document.getElementById("chkShell");
+  chkShell.checked = state.showShell;
+  chkShell.addEventListener("change", (e) => state.showShell = e.target.checked);
   document.getElementById("chkEdges").addEventListener("change", (e) => state.showEdges = e.target.checked);
   document.getElementById("chkPulses").addEventListener("change", (e) => state.showPulses = e.target.checked);
   document.getElementById("chkModels").addEventListener("change", (e) => { state.showModels = e.target.checked; applyFilters(); });
