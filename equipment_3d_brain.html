@@ -176,7 +176,7 @@
   </div>
 </div>
 
-<aside class="sidebar" id="sidebar">
+<aside class="sidebar collapsed" id="sidebar">
   <div class="sb-section">
     <div class="sb-label"><span>Search Database</span><span id="matchCount"></span></div>
     <input id="searchInput" class="search-input" type="search" placeholder="Model, OEM, kW, Ton, CFM, manual..." autocomplete="off" />
@@ -192,7 +192,7 @@
   <div class="sb-section">
     <div class="sb-label"><span>Neural Layers</span></div>
     <div class="toggles">
-      <label><input type="checkbox" id="chkShell" checked /> Cortex Shell</label>
+      <label><input type="checkbox" id="chkShell" /> Cortex Shell</label>
       <label><input type="checkbox" id="chkEdges" checked /> Synapses</label>
       <label><input type="checkbox" id="chkPulses" checked /> Pulses</label>
       <label><input type="checkbox" id="chkModels" checked /> Neurons</label>
@@ -1078,6 +1078,21 @@ const BRAIN_DATA = {"mode":"public","timestamp_utc":"2026-12-15T15:09:57.362904+
 
   // Resize handler
   let viewW = 1, viewH = 1, dpr = 1;
+  const topbarEl = document.querySelector(".topbar");
+  const inspectorEl = document.getElementById("inspector");
+  function syncOverlayLayout() {
+    if (!topbarEl) return;
+    const topOffset = Math.ceil(topbarEl.getBoundingClientRect().bottom + 10);
+    if (window.innerWidth > 720) {
+      sidebar.style.top = topOffset + "px";
+      inspectorEl.style.top = topOffset + "px";
+      inspectorEl.style.maxHeight = `calc(100vh - ${topOffset + 14}px)`;
+    } else {
+      sidebar.style.top = "";
+      inspectorEl.style.top = "";
+      inspectorEl.style.maxHeight = "";
+    }
+  }
   function onResize() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     viewW = window.innerWidth;
@@ -1087,6 +1102,7 @@ const BRAIN_DATA = {"mode":"public","timestamp_utc":"2026-12-15T15:09:57.362904+
     hudCanvas.width = Math.round(viewW * dpr);
     hudCanvas.height = Math.round(viewH * dpr);
     if (gl) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    syncOverlayLayout();
   }
   window.addEventListener("resize", onResize);
   onResize();
