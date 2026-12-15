@@ -1,48 +1,48 @@
 {
-  "timestamp_utc": "2026-12-14T15:11:11.441493+00:00",
-  "total_models": 12136,
+  "timestamp_utc": "2026-12-15T15:09:57.362904+00:00",
+  "total_models": 13630,
   "total_categories": 9,
-  "total_manufacturers": 60,
-  "total_manuals": 449,
+  "total_manufacturers": 61,
+  "total_manuals": 482,
   "min_r2": 0.990454,
-  "mean_r2": 0.999717,
+  "mean_r2": 0.999732,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 4115
+      "models": 5111
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 3210
+      "models": 3472
     },
     {
       "name": "Pumps",
-      "models": 1428
+      "models": 1441
     },
     {
       "name": "Chiller",
-      "models": 1006
-    },
-    {
-      "name": "CRAC",
-      "models": 619
-    },
-    {
-      "name": "AHU",
-      "models": 583
+      "models": 1075
     },
     {
       "name": "CRAH",
-      "models": 583
+      "models": 654
+    },
+    {
+      "name": "CRAC",
+      "models": 639
+    },
+    {
+      "name": "AHU",
+      "models": 625
     },
     {
       "name": "DX Unit",
-      "models": 421
+      "models": 435
     },
     {
       "name": "CDU",
-      "models": 171
+      "models": 178
     }
   ],
   "top_vendors": [
@@ -52,19 +52,19 @@
     },
     {
       "name": "BAC",
-      "models": 1965
+      "models": 3217
+    },
+    {
+      "name": "Airedale",
+      "models": 836
     },
     {
       "name": "SPX Marley",
       "models": 813
     },
     {
-      "name": "Airedale",
-      "models": 680
-    },
-    {
       "name": "Grundfos",
-      "models": 510
+      "models": 514
     },
     {
       "name": "Carrier",
@@ -72,7 +72,7 @@
     },
     {
       "name": "Vertiv",
-      "models": 433
+      "models": 440
     },
     {
       "name": "Trane",
@@ -103,12 +103,12 @@
       "models": 158
     },
     {
-      "name": "Ebara",
-      "models": 140
+      "name": "AAON",
+      "models": 156
     },
     {
-      "name": "AAON",
-      "models": 139
+      "name": "Ebara",
+      "models": 140
     },
     {
       "name": "Bell & Gossett",
@@ -119,12 +119,12 @@
       "models": 105
     },
     {
-      "name": "nVent Schroff",
-      "models": 85
+      "name": "Wilo",
+      "models": 87
     },
     {
-      "name": "Motivair",
-      "models": 83
+      "name": "nVent Schroff",
+      "models": 85
     }
   ]
 }
