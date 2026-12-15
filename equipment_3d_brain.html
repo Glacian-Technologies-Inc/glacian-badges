@@ -893,7 +893,7 @@ const BRAIN_DATA = {"mode":"public","timestamp_utc":"2026-12-15T15:09:57.362904+
         `<div class="stat-box"><div class="stat-k">Deduced Models</div><div class="stat-v">${f[3]}</div></div>` +
         `<div class="stat-box"><div class="stat-k">Min R² / RMSE</div><div class="stat-v" style="color:#4ade80">${(f[4]/10000).toFixed(4)} / ${(f[5]/10000).toFixed(4)}</div></div>` +
         `</div>` +
-        (f[6] ? `<a class="ins-link" href="${escapeHtml(f[6])}" target="_blank" rel="noopener">Open Manufacturer PDF Manual ↗</a>` : `<div class="ins-field" style="color:#94a3b8;">Public summary mode: individual proprietary curves remain in the private Glacian repository.</div>`) +
+        (f[6] ? `<a class="ins-link" href="${escapeHtml(f[6])}" target="_blank" rel="noopener">Open Manufacturer PDF Manual ↗</a>` : `<div class="ins-field" style="color:#94a3b8;">Public summary mode: contact Glacian for proprietary curves.</div>`) +
         (isFullMode ? `<div class="child-list" id="childList"></div>` : "");
       insBody.innerHTML = htmlStr;
       if (isFullMode) {
