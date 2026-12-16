@@ -1,54 +1,54 @@
 {
-  "timestamp_utc": "2026-12-15T15:09:57.362904+00:00",
-  "total_models": 13630,
+  "timestamp_utc": "2026-12-16T15:40:10.873812+00:00",
+  "total_models": 14198,
   "total_categories": 9,
   "total_manufacturers": 61,
-  "total_manuals": 482,
+  "total_manuals": 499,
   "min_r2": 0.990454,
-  "mean_r2": 0.999732,
+  "mean_r2": 0.999731,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5111
+      "models": 5130
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 3472
+      "models": 3481
     },
     {
       "name": "Pumps",
-      "models": 1441
+      "models": 1720
     },
     {
       "name": "Chiller",
-      "models": 1075
+      "models": 1286
     },
     {
       "name": "CRAH",
-      "models": 654
+      "models": 658
     },
     {
       "name": "CRAC",
-      "models": 639
+      "models": 647
     },
     {
       "name": "AHU",
-      "models": 625
+      "models": 643
     },
     {
       "name": "DX Unit",
-      "models": 435
+      "models": 448
     },
     {
       "name": "CDU",
-      "models": 178
+      "models": 185
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 3724
+      "models": 3730
     },
     {
       "name": "BAC",
@@ -56,23 +56,23 @@
     },
     {
       "name": "Airedale",
-      "models": 836
+      "models": 1019
     },
     {
       "name": "SPX Marley",
-      "models": 813
+      "models": 835
+    },
+    {
+      "name": "Carrier",
+      "models": 531
     },
     {
       "name": "Grundfos",
       "models": 514
     },
     {
-      "name": "Carrier",
-      "models": 495
-    },
-    {
       "name": "Vertiv",
-      "models": 440
+      "models": 455
     },
     {
       "name": "Trane",
@@ -92,19 +92,27 @@
     },
     {
       "name": "Daikin",
+      "models": 230
+    },
+    {
+      "name": "KSB",
       "models": 225
+    },
+    {
+      "name": "Lowara (Xylem)",
+      "models": 188
     },
     {
       "name": "STULZ",
       "models": 183
     },
     {
-      "name": "Mitsubishi MEHITS",
-      "models": 158
+      "name": "AAON",
+      "models": 166
     },
     {
-      "name": "AAON",
-      "models": 156
+      "name": "Mitsubishi MEHITS",
+      "models": 158
     },
     {
       "name": "Ebara",
@@ -115,16 +123,8 @@
       "models": 115
     },
     {
-      "name": "KSB",
-      "models": 105
-    },
-    {
-      "name": "Wilo",
-      "models": 87
-    },
-    {
       "name": "nVent Schroff",
-      "models": 85
+      "models": 89
     }
   ]
 }
