@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glacian Equipment Library — Live Milestone Badges</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: linear-gradient(135deg, #0b1220, #0d1117);
+      --border: #24314a;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    body.theme-light {
+      --bg: #ffffff;
+      --card: linear-gradient(135deg, #ffffff, #f8fafc);
+      --border: #d0d7de;
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    body.theme-transparent {
+      --bg: transparent;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      display: grid;
+      gap: 14px;
+      padding: 6px;
+      width: 100%;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20px;
+      width: 64px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--accent, #38bdf8);
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-soft, #7dd3fc);
+      margin-bottom: 6px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent, #38bdf8);
+      flex: 0 0 auto;
+    }
+    .value {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .label {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    body.theme-light .eyebrow { color: var(--accent-light, #0284c7); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="grid">
+    <div class="card" data-card="models" style="--accent:#38bdf8;--accent-soft:#7dd3fc;--accent-light:#0284c7;">
+      <div class="eyebrow"><span class="dot"></span>Calibrated Library</div>
+      <div class="value" data-target="14100" data-suffix="+">14,100+</div>
+      <div class="label">Equipment Models</div>
+    </div>
+    <div class="card" data-card="oems" style="--accent:#818cf8;--accent-soft:#a5b4fc;--accent-light:#4f46e5;">
+      <div class="eyebrow"><span class="dot"></span>Global Coverage</div>
+      <div class="value" data-target="60" data-suffix="+">60+</div>
+      <div class="label">OEM Manufacturers</div>
+    </div>
+    <div class="card hidden" data-card="categories" style="--accent:#2dd4bf;--accent-soft:#5eead4;--accent-light:#0d9488;">
+      <div class="eyebrow"><span class="dot"></span>Thermal Scope</div>
+      <div class="value" data-target="9" data-suffix="">9</div>
+      <div class="label">Cooling Categories</div>
+    </div>
+    <div class="card hidden" data-card="r2" style="--accent:#3fb950;--accent-soft:#7ee787;--accent-light:#15803d;">
+      <div class="eyebrow"><span class="dot"></span>CI Verified</div>
+      <div class="value" data-fixed="0.9905">0.9905</div>
+      <div class="label">Min R² Accuracy</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      var theme = (p.get("theme") || "dark").toLowerCase();
+      if (theme === "light") document.body.classList.add("theme-light");
+      else if (theme === "transparent") document.body.classList.add("theme-transparent");
+      else if (theme === "light-transparent") document.body.classList.add("theme-light", "theme-transparent");
+
+      var metric = (p.get("metric") || "both").toLowerCase();
+      var show = metric === "models" ? ["models"]
+        : metric === "oems" ? ["oems"]
+        : metric === "all" ? ["models", "oems", "categories", "r2"]
+        : ["models", "oems"];
+      document.querySelectorAll("[data-card]").forEach(function (el) {
+        el.classList.toggle("hidden", show.indexOf(el.getAttribute("data-card")) === -1);
+      });
+
+      if (p.get("animate") !== "0") {
+        var dur = 650;
+        var t0 = performance.now();
+        var els = Array.prototype.slice.call(document.querySelectorAll(".card:not(.hidden) .value[data-target]"));
+        function step(now) {
+          var k = Math.min(1, (now - t0) / dur);
+          var ease = 1 - Math.pow(1 - k, 3);
+          els.forEach(function (el) {
+            var target = parseInt(el.getAttribute("data-target"), 10) || 0;
+            var suf = el.getAttribute("data-suffix") || "";
+            var cur = Math.round(target * ease);
+            el.textContent = cur.toLocaleString("en-US") + suf;
+          });
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    })();
+  </script>
+</body>
+</html>
