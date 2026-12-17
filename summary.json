@@ -1,48 +1,48 @@
 {
-  "timestamp_utc": "2026-12-16T15:40:10.873812+00:00",
-  "total_models": 14198,
+  "timestamp_utc": "2026-12-17T15:06:22.609721+00:00",
+  "total_models": 14700,
   "total_categories": 9,
   "total_manufacturers": 61,
-  "total_manuals": 499,
+  "total_manuals": 521,
   "min_r2": 0.990454,
-  "mean_r2": 0.999731,
+  "mean_r2": 0.999733,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5130
+      "models": 5155
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 3481
+      "models": 3494
     },
     {
       "name": "Pumps",
-      "models": 1720
+      "models": 1928
     },
     {
       "name": "Chiller",
-      "models": 1286
+      "models": 1483
     },
     {
       "name": "CRAH",
-      "models": 658
-    },
-    {
-      "name": "CRAC",
-      "models": 647
+      "models": 669
     },
     {
       "name": "AHU",
-      "models": 643
+      "models": 664
+    },
+    {
+      "name": "CRAC",
+      "models": 659
     },
     {
       "name": "DX Unit",
-      "models": 448
+      "models": 458
     },
     {
       "name": "CDU",
-      "models": 185
+      "models": 190
     }
   ],
   "top_vendors": [
@@ -52,31 +52,31 @@
     },
     {
       "name": "BAC",
-      "models": 3217
+      "models": 3226
     },
     {
       "name": "Airedale",
-      "models": 1019
+      "models": 1185
     },
     {
       "name": "SPX Marley",
-      "models": 835
-    },
-    {
-      "name": "Carrier",
-      "models": 531
+      "models": 848
     },
     {
       "name": "Grundfos",
-      "models": 514
+      "models": 718
+    },
+    {
+      "name": "Carrier",
+      "models": 550
     },
     {
       "name": "Vertiv",
-      "models": 455
+      "models": 475
     },
     {
       "name": "Trane",
-      "models": 384
+      "models": 412
     },
     {
       "name": "Stefani",
@@ -87,12 +87,12 @@
       "models": 319
     },
     {
-      "name": "York / JCI",
-      "models": 243
+      "name": "Daikin",
+      "models": 249
     },
     {
-      "name": "Daikin",
-      "models": 230
+      "name": "York / JCI",
+      "models": 243
     },
     {
       "name": "KSB",
@@ -108,7 +108,7 @@
     },
     {
       "name": "AAON",
-      "models": 166
+      "models": 170
     },
     {
       "name": "Mitsubishi MEHITS",
