@@ -1,58 +1,58 @@
 {
-  "timestamp_utc": "2026-12-17T15:06:22.609721+00:00",
-  "total_models": 14700,
+  "timestamp_utc": "2026-12-18T16:58:36.616626+00:00",
+  "total_models": 15093,
   "total_categories": 9,
-  "total_manufacturers": 61,
-  "total_manuals": 521,
+  "total_manufacturers": 67,
+  "total_manuals": 542,
   "min_r2": 0.990454,
-  "mean_r2": 0.999733,
+  "mean_r2": 0.999732,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5155
+      "models": 5159
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 3494
+      "models": 3677
     },
     {
       "name": "Pumps",
-      "models": 1928
+      "models": 1998
     },
     {
       "name": "Chiller",
-      "models": 1483
-    },
-    {
-      "name": "CRAH",
-      "models": 669
+      "models": 1524
     },
     {
       "name": "AHU",
-      "models": 664
+      "models": 700
+    },
+    {
+      "name": "CRAH",
+      "models": 685
     },
     {
       "name": "CRAC",
-      "models": 659
+      "models": 669
     },
     {
       "name": "DX Unit",
-      "models": 458
+      "models": 472
     },
     {
       "name": "CDU",
-      "models": 190
+      "models": 209
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 3730
+      "models": 3805
     },
     {
       "name": "BAC",
-      "models": 3226
+      "models": 3230
     },
     {
       "name": "Airedale",
@@ -64,19 +64,19 @@
     },
     {
       "name": "Grundfos",
-      "models": 718
+      "models": 775
     },
     {
       "name": "Carrier",
-      "models": 550
+      "models": 569
     },
     {
       "name": "Vertiv",
-      "models": 475
+      "models": 501
     },
     {
       "name": "Trane",
-      "models": 412
+      "models": 433
     },
     {
       "name": "Stefani",
@@ -123,8 +123,8 @@
       "models": 115
     },
     {
-      "name": "nVent Schroff",
-      "models": 89
+      "name": "Truwater",
+      "models": 96
     }
   ]
 }

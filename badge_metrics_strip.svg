@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="104" viewBox="0 0 760 104" role="img" aria-label="Glacian 14,700+ Equipment Models across 60+ OEM Manufacturers">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="104" viewBox="0 0 760 104" role="img" aria-label="Glacian 15,000+ Equipment Models across 65+ OEM Manufacturers">
   <rect x="1" y="1" width="758" height="102" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
   <line x1="190" y1="22" x2="190" y2="82" stroke="#21262d" stroke-width="1.2"/>
   <line x1="380" y1="22" x2="380" y2="82" stroke="#21262d" stroke-width="1.2"/>
   <line x1="570" y1="22" x2="570" y2="82" stroke="#21262d" stroke-width="1.2"/>
   <rect x="69" y="1.5" width="52" height="3" rx="1.5" fill="#38bdf8"/>
-  <text x="95" y="55" text-anchor="middle" fill="#f0f6fc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="30" font-weight="800">14,700+</text>
+  <text x="95" y="55" text-anchor="middle" fill="#f0f6fc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="30" font-weight="800">15,000+</text>
   <text x="95" y="79" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Equipment Models</text>
   <rect x="259" y="1.5" width="52" height="3" rx="1.5" fill="#818cf8"/>
-  <text x="285" y="55" text-anchor="middle" fill="#f0f6fc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="30" font-weight="800">60+</text>
+  <text x="285" y="55" text-anchor="middle" fill="#f0f6fc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="30" font-weight="800">65+</text>
   <text x="285" y="79" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">OEM Manufacturers</text>
   <rect x="449" y="1.5" width="52" height="3" rx="1.5" fill="#2dd4bf"/>
   <text x="475" y="55" text-anchor="middle" fill="#f0f6fc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="30" font-weight="800">9</text>
