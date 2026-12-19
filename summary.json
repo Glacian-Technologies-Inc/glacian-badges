@@ -1,54 +1,54 @@
 {
-  "timestamp_utc": "2026-12-18T16:58:36.616626+00:00",
-  "total_models": 15093,
+  "timestamp_utc": "2026-12-19T15:46:51.620756+00:00",
+  "total_models": 15321,
   "total_categories": 9,
-  "total_manufacturers": 67,
-  "total_manuals": 542,
+  "total_manufacturers": 72,
+  "total_manuals": 565,
   "min_r2": 0.990454,
-  "mean_r2": 0.999732,
+  "mean_r2": 0.999728,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5159
+      "models": 5185
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 3677
+      "models": 3701
     },
     {
       "name": "Pumps",
-      "models": 1998
+      "models": 2025
     },
     {
       "name": "Chiller",
-      "models": 1524
+      "models": 1571
     },
     {
       "name": "AHU",
-      "models": 700
+      "models": 729
     },
     {
       "name": "CRAH",
-      "models": 685
+      "models": 705
     },
     {
       "name": "CRAC",
-      "models": 669
+      "models": 685
     },
     {
       "name": "DX Unit",
-      "models": 472
+      "models": 503
     },
     {
       "name": "CDU",
-      "models": 209
+      "models": 217
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 3805
+      "models": 3810
     },
     {
       "name": "BAC",
@@ -60,23 +60,23 @@
     },
     {
       "name": "SPX Marley",
-      "models": 848
+      "models": 865
     },
     {
       "name": "Grundfos",
-      "models": 775
+      "models": 786
     },
     {
       "name": "Carrier",
-      "models": 569
+      "models": 586
     },
     {
       "name": "Vertiv",
-      "models": 501
+      "models": 507
     },
     {
       "name": "Trane",
-      "models": 433
+      "models": 450
     },
     {
       "name": "Stefani",
@@ -88,7 +88,7 @@
     },
     {
       "name": "Daikin",
-      "models": 249
+      "models": 273
     },
     {
       "name": "York / JCI",
@@ -99,16 +99,16 @@
       "models": 225
     },
     {
-      "name": "Lowara (Xylem)",
-      "models": 188
+      "name": "AAON",
+      "models": 193
     },
     {
       "name": "STULZ",
-      "models": 183
+      "models": 188
     },
     {
-      "name": "AAON",
-      "models": 170
+      "name": "Lowara (Xylem)",
+      "models": 188
     },
     {
       "name": "Mitsubishi MEHITS",
