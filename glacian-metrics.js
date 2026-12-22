@@ -1,11 +1,11 @@
 /* Glacian Live Milestone Metrics Embed (auto-generated)
  * Usage:
- *   <span data-glacian-metric="models">15,300+</span> Equipment Models across
+ *   <span data-glacian-metric="models">15,500+</span> Equipment Models across
  *   <span data-glacian-metric="oems">70+</span> OEM Manufacturers
  *   <script src="https://visganesh.github.io/glacian-badges/glacian-metrics.js" defer></script>
  */
 (function () {
-  var fallback = {"timestamp_utc": "2026-12-19T15:46:51.620756+00:00", "equipment_models_milestone": 15300, "equipment_models_label": "15,300+", "equipment_models_increment": 100, "oem_manufacturers_milestone": 70, "oem_manufacturers_label": "70+", "oem_manufacturers_increment": 5, "categories": 9, "min_r2": 0.9905};
+  var fallback = {"timestamp_utc": "2026-12-22T01:15:40.487867+00:00", "equipment_models_milestone": 15500, "equipment_models_label": "15,500+", "equipment_models_increment": 100, "oem_manufacturers_milestone": 70, "oem_manufacturers_label": "70+", "oem_manufacturers_increment": 5, "categories": 9, "min_r2": 0.9905};
   function applyMetrics(data) {
     var map = {
       "models": data.equipment_models_label,
