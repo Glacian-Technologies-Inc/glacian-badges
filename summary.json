@@ -1,58 +1,58 @@
 {
-  "timestamp_utc": "2026-12-19T15:46:51.620756+00:00",
-  "total_models": 15321,
+  "timestamp_utc": "2026-12-22T01:15:40.487867+00:00",
+  "total_models": 15544,
   "total_categories": 9,
   "total_manufacturers": 72,
-  "total_manuals": 565,
+  "total_manuals": 586,
   "min_r2": 0.990454,
-  "mean_r2": 0.999728,
+  "mean_r2": 0.999727,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5185
+      "models": 5201
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 3701
+      "models": 3724
     },
     {
       "name": "Pumps",
-      "models": 2025
+      "models": 2067
     },
     {
       "name": "Chiller",
-      "models": 1571
+      "models": 1606
     },
     {
       "name": "AHU",
-      "models": 729
+      "models": 771
     },
     {
       "name": "CRAH",
-      "models": 705
+      "models": 737
     },
     {
       "name": "CRAC",
-      "models": 685
+      "models": 705
     },
     {
       "name": "DX Unit",
-      "models": 503
+      "models": 510
     },
     {
       "name": "CDU",
-      "models": 217
+      "models": 223
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 3810
+      "models": 3822
     },
     {
       "name": "BAC",
-      "models": 3230
+      "models": 3257
     },
     {
       "name": "Airedale",
@@ -68,15 +68,15 @@
     },
     {
       "name": "Carrier",
-      "models": 586
+      "models": 608
     },
     {
       "name": "Vertiv",
-      "models": 507
+      "models": 525
     },
     {
       "name": "Trane",
-      "models": 450
+      "models": 457
     },
     {
       "name": "Stefani",
@@ -88,31 +88,31 @@
     },
     {
       "name": "Daikin",
-      "models": 273
+      "models": 286
     },
     {
       "name": "York / JCI",
-      "models": 243
+      "models": 271
     },
     {
       "name": "KSB",
-      "models": 225
+      "models": 259
     },
     {
       "name": "AAON",
-      "models": 193
+      "models": 207
+    },
+    {
+      "name": "Lowara (Xylem)",
+      "models": 196
+    },
+    {
+      "name": "Mitsubishi MEHITS",
+      "models": 188
     },
     {
       "name": "STULZ",
       "models": 188
-    },
-    {
-      "name": "Lowara (Xylem)",
-      "models": 188
-    },
-    {
-      "name": "Mitsubishi MEHITS",
-      "models": 158
     },
     {
       "name": "Ebara",
