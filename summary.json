@@ -1,58 +1,58 @@
 {
-  "timestamp_utc": "2026-12-22T01:15:40.487867+00:00",
-  "total_models": 15544,
+  "timestamp_utc": "2026-12-23T16:18:46.408268+00:00",
+  "total_models": 16068,
   "total_categories": 9,
-  "total_manufacturers": 72,
-  "total_manuals": 586,
+  "total_manufacturers": 74,
+  "total_manuals": 605,
   "min_r2": 0.990454,
-  "mean_r2": 0.999727,
+  "mean_r2": 0.999728,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5201
+      "models": 5212
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 3724
+      "models": 4011
     },
     {
       "name": "Pumps",
-      "models": 2067
+      "models": 2169
     },
     {
       "name": "Chiller",
-      "models": 1606
+      "models": 1637
     },
     {
       "name": "AHU",
-      "models": 771
+      "models": 788
     },
     {
       "name": "CRAH",
-      "models": 737
+      "models": 775
     },
     {
       "name": "CRAC",
-      "models": 705
+      "models": 709
     },
     {
       "name": "DX Unit",
-      "models": 510
+      "models": 542
     },
     {
       "name": "CDU",
-      "models": 223
+      "models": 225
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 3822
+      "models": 3897
     },
     {
       "name": "BAC",
-      "models": 3257
+      "models": 3469
     },
     {
       "name": "Airedale",
@@ -64,19 +64,19 @@
     },
     {
       "name": "Grundfos",
-      "models": 786
+      "models": 804
     },
     {
       "name": "Carrier",
-      "models": 608
+      "models": 619
     },
     {
       "name": "Vertiv",
-      "models": 525
+      "models": 527
     },
     {
       "name": "Trane",
-      "models": 457
+      "models": 473
     },
     {
       "name": "Stefani",
@@ -88,7 +88,7 @@
     },
     {
       "name": "Daikin",
-      "models": 286
+      "models": 299
     },
     {
       "name": "York / JCI",
@@ -100,7 +100,7 @@
     },
     {
       "name": "AAON",
-      "models": 207
+      "models": 217
     },
     {
       "name": "Lowara (Xylem)",
@@ -119,12 +119,12 @@
       "models": 140
     },
     {
-      "name": "Bell & Gossett",
-      "models": 115
+      "name": "Taco",
+      "models": 119
     },
     {
-      "name": "Truwater",
-      "models": 96
+      "name": "Bell & Gossett",
+      "models": 115
     }
   ]
 }
