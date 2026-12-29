@@ -1,54 +1,54 @@
 {
-  "timestamp_utc": "2026-12-29T01:12:58.025319+00:00",
-  "total_models": 16959,
+  "timestamp_utc": "2026-12-29T14:26:20.016768+00:00",
+  "total_models": 17581,
   "total_categories": 9,
-  "total_manufacturers": 75,
-  "total_manuals": 624,
+  "total_manufacturers": 76,
+  "total_manuals": 648,
   "min_r2": 0.990454,
-  "mean_r2": 0.99973,
+  "mean_r2": 0.999733,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5301
+      "models": 5484
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 4556
+      "models": 4866
     },
     {
       "name": "Pumps",
-      "models": 2284
+      "models": 2316
     },
     {
       "name": "Chiller",
-      "models": 1663
+      "models": 1682
     },
     {
       "name": "AHU",
-      "models": 825
+      "models": 854
     },
     {
       "name": "CRAH",
-      "models": 822
+      "models": 828
     },
     {
       "name": "CRAC",
-      "models": 723
+      "models": 734
     },
     {
       "name": "DX Unit",
-      "models": 555
+      "models": 580
     },
     {
       "name": "CDU",
-      "models": 230
+      "models": 237
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 4418
+      "models": 4424
     },
     {
       "name": "BAC",
@@ -68,19 +68,23 @@
     },
     {
       "name": "Carrier",
-      "models": 652
+      "models": 657
     },
     {
       "name": "Vertiv",
-      "models": 548
+      "models": 556
+    },
+    {
+      "name": "Stefani",
+      "models": 514
     },
     {
       "name": "Trane",
       "models": 482
     },
     {
-      "name": "Stefani",
-      "models": 380
+      "name": "Truwater",
+      "models": 393
     },
     {
       "name": "Pentair Aurora",
@@ -88,11 +92,11 @@
     },
     {
       "name": "Daikin",
-      "models": 299
+      "models": 312
     },
     {
       "name": "York / JCI",
-      "models": 271
+      "models": 278
     },
     {
       "name": "KSB",
@@ -115,16 +119,12 @@
       "models": 188
     },
     {
-      "name": "Ebara",
+      "name": "Bell & Gossett",
       "models": 140
     },
     {
-      "name": "Taco",
-      "models": 119
-    },
-    {
-      "name": "Bell & Gossett",
-      "models": 115
+      "name": "Ebara",
+      "models": 140
     }
   ]
 }
