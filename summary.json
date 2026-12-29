@@ -1,62 +1,62 @@
 {
-  "timestamp_utc": "2026-12-29T14:26:20.016768+00:00",
-  "total_models": 17581,
+  "timestamp_utc": "2026-12-29T15:02:55.538148+00:00",
+  "total_models": 17807,
   "total_categories": 9,
-  "total_manufacturers": 76,
-  "total_manuals": 648,
+  "total_manufacturers": 78,
+  "total_manuals": 672,
   "min_r2": 0.990454,
-  "mean_r2": 0.999733,
+  "mean_r2": 0.999732,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5484
+      "models": 5496
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 4866
+      "models": 4931
     },
     {
       "name": "Pumps",
-      "models": 2316
+      "models": 2351
     },
     {
       "name": "Chiller",
-      "models": 1682
+      "models": 1708
     },
     {
       "name": "AHU",
-      "models": 854
+      "models": 886
     },
     {
       "name": "CRAH",
-      "models": 828
+      "models": 840
     },
     {
       "name": "CRAC",
-      "models": 734
+      "models": 756
     },
     {
       "name": "DX Unit",
-      "models": 580
+      "models": 593
     },
     {
       "name": "CDU",
-      "models": 237
+      "models": 246
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 4424
+      "models": 4432
     },
     {
       "name": "BAC",
-      "models": 3476
+      "models": 3480
     },
     {
       "name": "Airedale",
-      "models": 1227
+      "models": 1249
     },
     {
       "name": "SPX Marley",
@@ -68,11 +68,11 @@
     },
     {
       "name": "Carrier",
-      "models": 657
+      "models": 674
     },
     {
       "name": "Vertiv",
-      "models": 556
+      "models": 575
     },
     {
       "name": "Stefani",
@@ -80,31 +80,31 @@
     },
     {
       "name": "Trane",
-      "models": 482
+      "models": 495
     },
     {
       "name": "Truwater",
       "models": 393
     },
     {
+      "name": "Daikin",
+      "models": 319
+    },
+    {
       "name": "Pentair Aurora",
       "models": 319
     },
     {
-      "name": "Daikin",
-      "models": 312
+      "name": "York / JCI",
+      "models": 285
     },
     {
-      "name": "York / JCI",
-      "models": 278
+      "name": "AAON",
+      "models": 265
     },
     {
       "name": "KSB",
       "models": 259
-    },
-    {
-      "name": "AAON",
-      "models": 247
     },
     {
       "name": "Lowara (Xylem)",
@@ -120,7 +120,7 @@
     },
     {
       "name": "Bell & Gossett",
-      "models": 140
+      "models": 151
     },
     {
       "name": "Ebara",
