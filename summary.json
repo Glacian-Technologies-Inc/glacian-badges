@@ -1,66 +1,66 @@
 {
-  "timestamp_utc": "2026-12-23T16:18:46.408268+00:00",
-  "total_models": 16068,
+  "timestamp_utc": "2026-12-29T01:12:58.025319+00:00",
+  "total_models": 16959,
   "total_categories": 9,
-  "total_manufacturers": 74,
-  "total_manuals": 605,
+  "total_manufacturers": 75,
+  "total_manuals": 624,
   "min_r2": 0.990454,
-  "mean_r2": 0.999728,
+  "mean_r2": 0.99973,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5212
+      "models": 5301
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 4011
+      "models": 4556
     },
     {
       "name": "Pumps",
-      "models": 2169
+      "models": 2284
     },
     {
       "name": "Chiller",
-      "models": 1637
+      "models": 1663
     },
     {
       "name": "AHU",
-      "models": 788
+      "models": 825
     },
     {
       "name": "CRAH",
-      "models": 775
+      "models": 822
     },
     {
       "name": "CRAC",
-      "models": 709
+      "models": 723
     },
     {
       "name": "DX Unit",
-      "models": 542
+      "models": 555
     },
     {
       "name": "CDU",
-      "models": 225
+      "models": 230
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 3897
+      "models": 4418
     },
     {
       "name": "BAC",
-      "models": 3469
+      "models": 3476
     },
     {
       "name": "Airedale",
-      "models": 1185
+      "models": 1227
     },
     {
       "name": "SPX Marley",
-      "models": 865
+      "models": 889
     },
     {
       "name": "Grundfos",
@@ -68,15 +68,15 @@
     },
     {
       "name": "Carrier",
-      "models": 619
+      "models": 652
     },
     {
       "name": "Vertiv",
-      "models": 527
+      "models": 548
     },
     {
       "name": "Trane",
-      "models": 473
+      "models": 482
     },
     {
       "name": "Stefani",
@@ -100,11 +100,11 @@
     },
     {
       "name": "AAON",
-      "models": 217
+      "models": 247
     },
     {
       "name": "Lowara (Xylem)",
-      "models": 196
+      "models": 241
     },
     {
       "name": "Mitsubishi MEHITS",
