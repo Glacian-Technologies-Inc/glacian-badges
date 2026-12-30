@@ -1,66 +1,66 @@
 {
-  "timestamp_utc": "2026-12-29T15:02:55.538148+00:00",
-  "total_models": 17807,
+  "timestamp_utc": "2026-12-30T16:29:21.079587+00:00",
+  "total_models": 17972,
   "total_categories": 9,
   "total_manufacturers": 78,
-  "total_manuals": 672,
+  "total_manuals": 701,
   "min_r2": 0.990454,
-  "mean_r2": 0.999732,
+  "mean_r2": 0.999733,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5496
+      "models": 5515
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 4931
+      "models": 4951
     },
     {
       "name": "Pumps",
-      "models": 2351
+      "models": 2369
     },
     {
       "name": "Chiller",
-      "models": 1708
+      "models": 1733
     },
     {
       "name": "AHU",
-      "models": 886
+      "models": 910
     },
     {
       "name": "CRAH",
-      "models": 840
+      "models": 857
     },
     {
       "name": "CRAC",
-      "models": 756
+      "models": 773
     },
     {
       "name": "DX Unit",
-      "models": 593
+      "models": 610
     },
     {
       "name": "CDU",
-      "models": 246
+      "models": 254
     }
   ],
   "top_vendors": [
     {
       "name": "Evapco",
-      "models": 4432
+      "models": 4439
     },
     {
       "name": "BAC",
-      "models": 3480
+      "models": 3486
     },
     {
       "name": "Airedale",
-      "models": 1249
+      "models": 1263
     },
     {
       "name": "SPX Marley",
-      "models": 889
+      "models": 896
     },
     {
       "name": "Grundfos",
@@ -68,11 +68,11 @@
     },
     {
       "name": "Carrier",
-      "models": 674
+      "models": 694
     },
     {
       "name": "Vertiv",
-      "models": 575
+      "models": 594
     },
     {
       "name": "Stefani",
@@ -80,18 +80,18 @@
     },
     {
       "name": "Trane",
-      "models": 495
+      "models": 510
     },
     {
       "name": "Truwater",
       "models": 393
     },
     {
-      "name": "Daikin",
-      "models": 319
+      "name": "Pentair Aurora",
+      "models": 325
     },
     {
-      "name": "Pentair Aurora",
+      "name": "Daikin",
       "models": 319
     },
     {
@@ -104,11 +104,11 @@
     },
     {
       "name": "KSB",
-      "models": 259
+      "models": 265
     },
     {
       "name": "Lowara (Xylem)",
-      "models": 241
+      "models": 247
     },
     {
       "name": "Mitsubishi MEHITS",
