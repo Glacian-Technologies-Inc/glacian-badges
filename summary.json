@@ -1,48 +1,48 @@
 {
-  "timestamp_utc": "2026-12-30T16:29:21.079587+00:00",
-  "total_models": 17972,
+  "timestamp_utc": "2026-12-31T00:02:55.640442+00:00",
+  "total_models": 18743,
   "total_categories": 9,
-  "total_manufacturers": 78,
-  "total_manuals": 701,
+  "total_manufacturers": 79,
+  "total_manuals": 729,
   "min_r2": 0.990454,
   "mean_r2": 0.999733,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5515
+      "models": 5522
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 4951
+      "models": 4953
     },
     {
       "name": "Pumps",
-      "models": 2369
+      "models": 2412
     },
     {
       "name": "Chiller",
-      "models": 1733
+      "models": 2248
     },
     {
       "name": "AHU",
-      "models": 910
+      "models": 936
     },
     {
       "name": "CRAH",
-      "models": 857
+      "models": 929
     },
     {
       "name": "CRAC",
-      "models": 773
+      "models": 859
     },
     {
       "name": "DX Unit",
-      "models": 610
+      "models": 625
     },
     {
       "name": "CDU",
-      "models": 254
+      "models": 259
     }
   ],
   "top_vendors": [
@@ -56,23 +56,23 @@
     },
     {
       "name": "Airedale",
-      "models": 1263
+      "models": 1590
     },
     {
       "name": "SPX Marley",
       "models": 896
     },
     {
+      "name": "Vertiv",
+      "models": 813
+    },
+    {
       "name": "Grundfos",
-      "models": 804
+      "models": 806
     },
     {
       "name": "Carrier",
       "models": 694
-    },
-    {
-      "name": "Vertiv",
-      "models": 594
     },
     {
       "name": "Stefani",
