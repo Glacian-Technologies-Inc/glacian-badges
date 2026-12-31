@@ -1,11 +1,11 @@
 {
-  "timestamp_utc": "2026-12-31T00:02:55.640442+00:00",
-  "total_models": 18743,
-  "total_categories": 9,
-  "total_manufacturers": 79,
-  "total_manuals": 729,
+  "timestamp_utc": "2026-12-31T14:42:09.068093+00:00",
+  "total_models": 19065,
+  "total_categories": 12,
+  "total_manufacturers": 103,
+  "total_manuals": 760,
   "min_r2": 0.990454,
-  "mean_r2": 0.999733,
+  "mean_r2": 0.999723,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
@@ -43,6 +43,18 @@
     {
       "name": "CDU",
       "models": 259
+    },
+    {
+      "name": "Battery",
+      "models": 170
+    },
+    {
+      "name": "UPS",
+      "models": 77
+    },
+    {
+      "name": "Generator",
+      "models": 75
     }
   ],
   "top_vendors": [
@@ -64,7 +76,7 @@
     },
     {
       "name": "Vertiv",
-      "models": 813
+      "models": 827
     },
     {
       "name": "Grundfos",
