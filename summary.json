@@ -1,60 +1,60 @@
 {
-  "timestamp_utc": "2026-12-31T14:42:09.068093+00:00",
-  "total_models": 19065,
+  "timestamp_utc": "2027-01-01T17:41:42.401375+00:00",
+  "total_models": 19251,
   "total_categories": 12,
-  "total_manufacturers": 103,
-  "total_manuals": 760,
-  "min_r2": 0.990454,
-  "mean_r2": 0.999723,
+  "total_manufacturers": 105,
+  "total_manuals": 789,
+  "min_r2": 0.990128,
+  "mean_r2": 0.999718,
   "max_norm_rmse": 0.021865,
   "categories": [
     {
       "name": "Cooling Tower - Dry",
-      "models": 5522
+      "models": 5526
     },
     {
       "name": "Cooling Tower - Wet",
-      "models": 4953
+      "models": 4969
     },
     {
       "name": "Pumps",
-      "models": 2412
+      "models": 2440
     },
     {
       "name": "Chiller",
-      "models": 2248
+      "models": 2275
     },
     {
       "name": "AHU",
-      "models": 936
+      "models": 958
     },
     {
       "name": "CRAH",
-      "models": 929
+      "models": 931
     },
     {
       "name": "CRAC",
-      "models": 859
+      "models": 869
     },
     {
       "name": "DX Unit",
-      "models": 625
+      "models": 629
     },
     {
       "name": "CDU",
-      "models": 259
+      "models": 266
     },
     {
       "name": "Battery",
-      "models": 170
-    },
-    {
-      "name": "UPS",
-      "models": 77
+      "models": 201
     },
     {
       "name": "Generator",
-      "models": 75
+      "models": 96
+    },
+    {
+      "name": "UPS",
+      "models": 91
     }
   ],
   "top_vendors": [
@@ -68,15 +68,15 @@
     },
     {
       "name": "Airedale",
-      "models": 1590
+      "models": 1600
     },
     {
       "name": "SPX Marley",
-      "models": 896
+      "models": 916
     },
     {
       "name": "Vertiv",
-      "models": 827
+      "models": 830
     },
     {
       "name": "Grundfos",
@@ -84,15 +84,15 @@
     },
     {
       "name": "Carrier",
-      "models": 694
+      "models": 704
+    },
+    {
+      "name": "Trane",
+      "models": 521
     },
     {
       "name": "Stefani",
       "models": 514
-    },
-    {
-      "name": "Trane",
-      "models": 510
     },
     {
       "name": "Truwater",
@@ -111,11 +111,11 @@
       "models": 285
     },
     {
-      "name": "AAON",
-      "models": 265
+      "name": "KSB",
+      "models": 275
     },
     {
-      "name": "KSB",
+      "name": "AAON",
       "models": 265
     },
     {
@@ -123,16 +123,16 @@
       "models": 247
     },
     {
+      "name": "STULZ",
+      "models": 190
+    },
+    {
       "name": "Mitsubishi MEHITS",
       "models": 188
     },
     {
-      "name": "STULZ",
-      "models": 188
-    },
-    {
       "name": "Bell & Gossett",
-      "models": 151
+      "models": 159
     },
     {
       "name": "Ebara",
