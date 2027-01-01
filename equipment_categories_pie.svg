@@ -1,62 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="446" viewBox="0 0 860 446" role="img" aria-label="Equipment Coverage by Category Pie Chart">
   <rect x="1" y="1" width="858" height="444" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
   <text x="28" y="38" fill="#f0f6fc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Equipment Coverage by Category</text>
-  <text x="28" y="58" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12">Glacian Modelica DataCurves Library · 12 Equipment Categories · 103 Global OEMs</text>
+  <text x="28" y="58" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12">Glacian Modelica DataCurves Library · 12 Equipment Categories · 105 Global OEMs</text>
   <rect x="646" y="20" width="186" height="28" rx="14" fill="#132f21" stroke="#2ea043" stroke-width="1"/>
   <circle cx="662" cy="34" r="4.5" fill="#3fb950"/>
-  <text x="674" y="38.5" fill="#7ee787" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Min R² 0.9905 · CI Verified</text>
+  <text x="674" y="38.5" fill="#7ee787" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Min R² 0.9901 · CI Verified</text>
   <line x1="28" y1="72" x2="832" y2="72" stroke="#21262d" stroke-width="1"/>
-  <path d="M 190.00 137.00 A 122.00 122.00 0 0 1 308.24 289.07 L 257.84 276.26 A 70.00 70.00 0 0 0 190.00 189.00 Z" fill="#38bdf8" stroke="#0d1117" stroke-width="2"><title>Cooling Tower - Dry: 28.96% share (20 OEMs)</title></path>
-  <path d="M 308.24 289.07 A 122.00 122.00 0 0 1 152.71 375.16 L 168.60 325.65 A 70.00 70.00 0 0 0 257.84 276.26 Z" fill="#2dd4bf" stroke="#0d1117" stroke-width="2"><title>Cooling Tower - Wet: 25.98% share (12 OEMs)</title></path>
-  <path d="M 152.71 375.16 A 122.00 122.00 0 0 1 80.97 313.74 L 127.44 290.41 A 70.00 70.00 0 0 0 168.60 325.65 Z" fill="#818cf8" stroke="#0d1117" stroke-width="2"><title>Pumps: 12.65% share (14 OEMs)</title></path>
-  <path d="M 80.97 313.74 A 122.00 122.00 0 0 1 72.60 225.80 L 122.64 239.95 A 70.00 70.00 0 0 0 127.44 290.41 Z" fill="#f472b6" stroke="#0d1117" stroke-width="2"><title>Chiller: 11.79% share (20 OEMs)</title></path>
-  <path d="M 72.60 225.80 A 122.00 122.00 0 0 1 88.22 191.73 L 131.60 220.40 A 70.00 70.00 0 0 0 122.64 239.95 Z" fill="#a78bfa" stroke="#0d1117" stroke-width="2"><title>AHU: 4.91% share (22 OEMs)</title></path>
-  <path d="M 88.22 191.73 A 122.00 122.00 0 0 1 113.23 164.18 L 145.95 204.59 A 70.00 70.00 0 0 0 131.60 220.40 Z" fill="#4ade80" stroke="#0d1117" stroke-width="2"><title>CRAH: 4.87% share (18 OEMs)</title></path>
-  <path d="M 113.23 164.18 A 122.00 122.00 0 0 1 142.78 146.51 L 162.90 194.46 A 70.00 70.00 0 0 0 145.95 204.59 Z" fill="#fb923c" stroke="#0d1117" stroke-width="2"><title>CRAC: 4.51% share (15 OEMs)</title></path>
-  <path d="M 142.78 146.51 A 122.00 122.00 0 0 1 166.78 139.23 L 176.68 190.28 A 70.00 70.00 0 0 0 162.90 194.46 Z" fill="#facc15" stroke="#0d1117" stroke-width="2"><title>DX Unit: 3.28% share (14 OEMs)</title></path>
-  <path d="M 166.78 139.23 A 122.00 122.00 0 0 1 177.08 137.69 L 182.59 189.39 A 70.00 70.00 0 0 0 176.68 190.28 Z" fill="#f87171" stroke="#0d1117" stroke-width="2"><title>CDU: 1.36% share (15 OEMs)</title></path>
-  <path d="M 177.08 137.69 A 122.00 122.00 0 0 1 183.89 137.15 L 186.49 189.09 A 70.00 70.00 0 0 0 182.59 189.39 Z" fill="#a3e635" stroke="#0d1117" stroke-width="2"><title>Battery: 0.89% share (7 OEMs)</title></path>
-  <path d="M 183.89 137.15 A 122.00 122.00 0 0 1 186.98 137.04 L 188.27 189.02 A 70.00 70.00 0 0 0 186.49 189.09 Z" fill="#22d3ee" stroke="#0d1117" stroke-width="2"><title>UPS: 0.40% share (10 OEMs)</title></path>
-  <path d="M 186.98 137.04 A 122.00 122.00 0 0 1 190.00 137.00 L 190.00 189.00 A 70.00 70.00 0 0 0 188.27 189.02 Z" fill="#e879f9" stroke="#0d1117" stroke-width="2"><title>Generator: 0.39% share (10 OEMs)</title></path>
+  <path d="M 190.00 137.00 A 122.00 122.00 0 0 1 308.71 287.14 L 258.11 275.15 A 70.00 70.00 0 0 0 190.00 189.00 Z" fill="#38bdf8" stroke="#0d1117" stroke-width="2"><title>Cooling Tower - Dry: 28.71% share (20 OEMs)</title></path>
+  <path d="M 308.71 287.14 A 122.00 122.00 0 0 1 155.84 376.12 L 170.40 326.20 A 70.00 70.00 0 0 0 258.11 275.15 Z" fill="#2dd4bf" stroke="#0d1117" stroke-width="2"><title>Cooling Tower - Wet: 25.81% share (12 OEMs)</title></path>
+  <path d="M 155.84 376.12 A 122.00 122.00 0 0 1 82.39 316.48 L 128.26 291.98 A 70.00 70.00 0 0 0 170.40 326.20 Z" fill="#818cf8" stroke="#0d1117" stroke-width="2"><title>Pumps: 12.67% share (14 OEMs)</title></path>
+  <path d="M 82.39 316.48 A 122.00 122.00 0 0 1 71.85 228.59 L 122.21 241.55 A 70.00 70.00 0 0 0 128.26 291.98 Z" fill="#f472b6" stroke="#0d1117" stroke-width="2"><title>Chiller: 11.82% share (20 OEMs)</title></path>
+  <path d="M 71.85 228.59 A 122.00 122.00 0 0 1 86.93 193.72 L 130.86 221.55 A 70.00 70.00 0 0 0 122.21 241.55 Z" fill="#a78bfa" stroke="#0d1117" stroke-width="2"><title>AHU: 4.98% share (22 OEMs)</title></path>
+  <path d="M 86.93 193.72 A 122.00 122.00 0 0 1 111.18 165.88 L 144.78 205.57 A 70.00 70.00 0 0 0 130.86 221.55 Z" fill="#4ade80" stroke="#0d1117" stroke-width="2"><title>CRAH: 4.84% share (18 OEMs)</title></path>
+  <path d="M 111.18 165.88 A 122.00 122.00 0 0 1 140.39 147.54 L 161.54 195.05 A 70.00 70.00 0 0 0 144.78 205.57 Z" fill="#fb923c" stroke="#0d1117" stroke-width="2"><title>CRAC: 4.51% share (15 OEMs)</title></path>
+  <path d="M 140.39 147.54 A 122.00 122.00 0 0 1 164.16 139.77 L 175.17 190.59 A 70.00 70.00 0 0 0 161.54 195.05 Z" fill="#facc15" stroke="#0d1117" stroke-width="2"><title>DX Unit: 3.27% share (14 OEMs)</title></path>
+  <path d="M 164.16 139.77 A 122.00 122.00 0 0 1 174.59 137.98 L 181.16 189.56 A 70.00 70.00 0 0 0 175.17 190.59 Z" fill="#f87171" stroke="#0d1117" stroke-width="2"><title>CDU: 1.38% share (15 OEMs)</title></path>
+  <path d="M 174.59 137.98 A 122.00 122.00 0 0 1 182.56 137.23 L 185.73 189.13 A 70.00 70.00 0 0 0 181.16 189.56 Z" fill="#a3e635" stroke="#0d1117" stroke-width="2"><title>Battery: 1.04% share (8 OEMs)</title></path>
+  <path d="M 182.56 137.23 A 122.00 122.00 0 0 1 186.38 137.05 L 187.92 189.03 A 70.00 70.00 0 0 0 185.73 189.13 Z" fill="#e879f9" stroke="#0d1117" stroke-width="2"><title>Generator: 0.50% share (11 OEMs)</title></path>
+  <path d="M 186.38 137.05 A 122.00 122.00 0 0 1 190.00 137.00 L 190.00 189.00 A 70.00 70.00 0 0 0 187.92 189.03 Z" fill="#22d3ee" stroke="#0d1117" stroke-width="2"><title>UPS: 0.47% share (10 OEMs)</title></path>
   <text x="190.0" y="255.0" text-anchor="middle" fill="#f0f6fc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="28" font-weight="800">12</text>
   <text x="190.0" y="275.0" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">CATEGORIES</text>
-  <text x="190.0" y="291.0" text-anchor="middle" fill="#58a6ff" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">103 Global OEMs</text>
+  <text x="190.0" y="291.0" text-anchor="middle" fill="#58a6ff" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">105 Global OEMs</text>
   <text x="380" y="88" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">CATEGORY</text>
   <text x="595" y="88" text-anchor="end" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">SHARE</text>
   <text x="826" y="88" text-anchor="end" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">OEMs</text>
   <rect x="360" y="100" width="11" height="11" rx="3" fill="#38bdf8"/>
   <text x="380" y="109.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Cooling Tower - Dry</text>
-  <text x="595" y="109.5" text-anchor="end" fill="#38bdf8" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600"> 29.0%</text>
+  <text x="595" y="109.5" text-anchor="end" fill="#38bdf8" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600"> 28.7%</text>
   <rect x="612" y="102.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
   <rect x="612" y="102.5" width="148.0" height="6.5" rx="3.25" fill="#38bdf8"/>
   <text x="826" y="109.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">20</text>
   <rect x="360" y="127" width="11" height="11" rx="3" fill="#2dd4bf"/>
   <text x="380" y="136.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Cooling Tower - Wet</text>
-  <text x="595" y="136.5" text-anchor="end" fill="#2dd4bf" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600"> 26.0%</text>
+  <text x="595" y="136.5" text-anchor="end" fill="#2dd4bf" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600"> 25.8%</text>
   <rect x="612" y="129.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
-  <rect x="612" y="129.5" width="132.7" height="6.5" rx="3.25" fill="#2dd4bf"/>
+  <rect x="612" y="129.5" width="133.1" height="6.5" rx="3.25" fill="#2dd4bf"/>
   <text x="826" y="136.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">12</text>
   <rect x="360" y="154" width="11" height="11" rx="3" fill="#818cf8"/>
   <text x="380" y="163.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Pumps</text>
   <text x="595" y="163.5" text-anchor="end" fill="#818cf8" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600"> 12.7%</text>
   <rect x="612" y="156.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
-  <rect x="612" y="156.5" width="64.6" height="6.5" rx="3.25" fill="#818cf8"/>
+  <rect x="612" y="156.5" width="65.3" height="6.5" rx="3.25" fill="#818cf8"/>
   <text x="826" y="163.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">14</text>
   <rect x="360" y="181" width="11" height="11" rx="3" fill="#f472b6"/>
   <text x="380" y="190.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Chiller</text>
   <text x="595" y="190.5" text-anchor="end" fill="#f472b6" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600"> 11.8%</text>
   <rect x="612" y="183.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
-  <rect x="612" y="183.5" width="60.3" height="6.5" rx="3.25" fill="#f472b6"/>
+  <rect x="612" y="183.5" width="60.9" height="6.5" rx="3.25" fill="#f472b6"/>
   <text x="826" y="190.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">20</text>
   <rect x="360" y="208" width="11" height="11" rx="3" fill="#a78bfa"/>
   <text x="380" y="217.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">AHU</text>
-  <text x="595" y="217.5" text-anchor="end" fill="#a78bfa" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  4.9%</text>
+  <text x="595" y="217.5" text-anchor="end" fill="#a78bfa" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  5.0%</text>
   <rect x="612" y="210.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
-  <rect x="612" y="210.5" width="25.1" height="6.5" rx="3.25" fill="#a78bfa"/>
+  <rect x="612" y="210.5" width="25.7" height="6.5" rx="3.25" fill="#a78bfa"/>
   <text x="826" y="217.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">22</text>
   <rect x="360" y="235" width="11" height="11" rx="3" fill="#4ade80"/>
   <text x="380" y="244.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">CRAH</text>
-  <text x="595" y="244.5" text-anchor="end" fill="#4ade80" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  4.9%</text>
+  <text x="595" y="244.5" text-anchor="end" fill="#4ade80" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  4.8%</text>
   <rect x="612" y="237.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
   <rect x="612" y="237.5" width="24.9" height="6.5" rx="3.25" fill="#4ade80"/>
   <text x="826" y="244.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">18</text>
@@ -64,7 +64,7 @@
   <text x="380" y="271.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">CRAC</text>
   <text x="595" y="271.5" text-anchor="end" fill="#fb923c" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  4.5%</text>
   <rect x="612" y="264.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
-  <rect x="612" y="264.5" width="23.0" height="6.5" rx="3.25" fill="#fb923c"/>
+  <rect x="612" y="264.5" width="23.3" height="6.5" rx="3.25" fill="#fb923c"/>
   <text x="826" y="271.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">15</text>
   <rect x="360" y="289" width="11" height="11" rx="3" fill="#facc15"/>
   <text x="380" y="298.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">DX Unit</text>
@@ -76,24 +76,24 @@
   <text x="380" y="325.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">CDU</text>
   <text x="595" y="325.5" text-anchor="end" fill="#f87171" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  1.4%</text>
   <rect x="612" y="318.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
-  <rect x="612" y="318.5" width="6.9" height="6.5" rx="3.25" fill="#f87171"/>
+  <rect x="612" y="318.5" width="7.1" height="6.5" rx="3.25" fill="#f87171"/>
   <text x="826" y="325.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">15</text>
   <rect x="360" y="343" width="11" height="11" rx="3" fill="#a3e635"/>
   <text x="380" y="352.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Battery</text>
-  <text x="595" y="352.5" text-anchor="end" fill="#a3e635" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  0.9%</text>
+  <text x="595" y="352.5" text-anchor="end" fill="#a3e635" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  1.0%</text>
   <rect x="612" y="345.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
-  <rect x="612" y="345.5" width="4.6" height="6.5" rx="3.25" fill="#a3e635"/>
-  <text x="826" y="352.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">7</text>
-  <rect x="360" y="370" width="11" height="11" rx="3" fill="#22d3ee"/>
-  <text x="380" y="379.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">UPS</text>
-  <text x="595" y="379.5" text-anchor="end" fill="#22d3ee" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  0.4%</text>
+  <rect x="612" y="345.5" width="5.4" height="6.5" rx="3.25" fill="#a3e635"/>
+  <text x="826" y="352.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">8</text>
+  <rect x="360" y="370" width="11" height="11" rx="3" fill="#e879f9"/>
+  <text x="380" y="379.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Generator</text>
+  <text x="595" y="379.5" text-anchor="end" fill="#e879f9" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  0.5%</text>
   <rect x="612" y="372.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
-  <rect x="612" y="372.5" width="4.0" height="6.5" rx="3.25" fill="#22d3ee"/>
-  <text x="826" y="379.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">10</text>
-  <rect x="360" y="397" width="11" height="11" rx="3" fill="#e879f9"/>
-  <text x="380" y="406.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Generator</text>
-  <text x="595" y="406.5" text-anchor="end" fill="#e879f9" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  0.4%</text>
+  <rect x="612" y="372.5" width="4.0" height="6.5" rx="3.25" fill="#e879f9"/>
+  <text x="826" y="379.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">11</text>
+  <rect x="360" y="397" width="11" height="11" rx="3" fill="#22d3ee"/>
+  <text x="380" y="406.5" fill="#e6edf3" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">UPS</text>
+  <text x="595" y="406.5" text-anchor="end" fill="#22d3ee" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5" font-weight="600">  0.5%</text>
   <rect x="612" y="399.5" width="148" height="6.5" rx="3.25" fill="#21262d"/>
-  <rect x="612" y="399.5" width="4.0" height="6.5" rx="3.25" fill="#e879f9"/>
+  <rect x="612" y="399.5" width="4.0" height="6.5" rx="3.25" fill="#22d3ee"/>
   <text x="826" y="406.5" text-anchor="end" fill="#8b949e" font-family="Consolas, SFMono-Regular, monospace" font-size="11.5">10</text>
 </svg>
